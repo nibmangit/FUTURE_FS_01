@@ -619,6 +619,110 @@ export const newPorjects =[
     }
   },
 
+  {
+    id: "cyberbeat",
+    title: "CyberBeat — Spotify-Inspired Music Platform",
+    classification: "professional",
+    category: "Frontend Music Streaming Interface",
+    status: "completed",
+    year: 2025,
+    featured: true,
+
+    shortDescription:
+      "A modern Spotify-inspired music streaming interface featuring music discovery, interactive playback controls, playlists, and responsive layouts.",
+
+    description:
+      "CyberBeat is a frontend music streaming platform inspired by Spotify. Built with React, Vite, and Tailwind CSS, it provides a modern music discovery experience with an interactive player, search interface, playlist interface, and responsive layouts. The project focuses on recreating a polished music application experience through modern UI design and frontend interactions.",
+
+    techStack: [
+      "React",
+      "JavaScript",
+      "Vite",
+      "Tailwind CSS v4",
+      "Firebase",
+      "Firestore"
+    ],
+
+    images: {
+      cover: "/projectScreenshots/cyberbeat/cover.png",
+      gallery: [
+        {
+          src: "/projectScreenshots/cyberbeat/home.png",
+          alt: "CyberBeat music discovery homepage",
+          caption: "Music Discovery Interface"
+        },
+        {
+          src: "/projectScreenshots/cyberbeat/player.png",
+          alt: "CyberBeat music player interface",
+          caption: "Interactive Music Player"
+        },
+        {
+          src: "/projectScreenshots/cyberbeat/library.png",
+          alt: "CyberBeat music library and playlist interface",
+          caption: "Music Library and Playlists"
+        },
+        {
+          src: "/projectScreenshots/cyberbeat/mobile-view.png",
+          alt: "CyberBeat responsive mobile interface",
+          caption: "Responsive Mobile Design"
+        }
+      ]
+    },
+
+    links: {
+      github: "https://github.com/nibmangit/FUTURE_FS_03",
+      demo: "https://future-fs-03-spotify-rebrand.vercel.app/"
+    },
+
+    collaboration: {
+      type: "individual",
+      role: "Frontend Developer",
+      contributors: []
+    },
+
+    caseStudy: {
+      problem:
+        "Music streaming applications require intuitive interfaces that make discovering music, navigating playlists, and controlling playback simple and enjoyable.",
+
+      solution:
+        "Created a Spotify-inspired frontend application with a modern music discovery interface, search experience, interactive playback controls, and playlist interface.",
+
+      architecture:
+        "A frontend application built with React and Vite, styled using Tailwind CSS v4. Firebase and Firestore are included in the project technology stack; backend functionality is not claimed.",
+
+      features: [
+        "Music browsing and discovery",
+        "Music search interface",
+        "Play and pause controls",
+        "Next and previous track controls",
+        "Volume control",
+        "Playlist interface",
+        "Responsive desktop and mobile layouts"
+      ],
+
+      challenges: [],
+
+      contributions: [
+        "Designed and developed the music streaming interface",
+        "Built music browsing and discovery layouts",
+        "Implemented the search interface",
+        "Developed interactive music playback controls",
+        "Built playlist interface components",
+        "Implemented responsive layouts"
+      ],
+
+      learnings: [
+        "React frontend architecture",
+        "Modern component-based UI development",
+        "Interactive music player interfaces",
+        "Frontend state and interaction management",
+        "Responsive design",
+        "Tailwind CSS styling"
+      ]
+    }
+  },
+
+
 
 
 

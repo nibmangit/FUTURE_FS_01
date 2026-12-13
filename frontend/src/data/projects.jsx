@@ -964,7 +964,105 @@ export const newPorjects =[
       "Desktop-focused interface design"
     ]
   }
+  },
+
+  {
+    id: "university-clearance-system",
+    title: "University Clearance Management System",
+    classification: "collaborative",
+    category: "University Management System",
+    status: "completed",
+    year: 2026,
+    featured: true,
+
+    shortDescription:
+      "A role-based university clearance management system that coordinates student clearance across multiple university offices, with registrar approval, document verification, and audit logging.",
+
+    description:
+      "Developed during the INSA Summer Camp as a collaborative project involving eight team members. The system digitizes the university clearance process through role-based access for students, office officers, registrars, and administrators. The registrar initiates clearance, individual offices review and approve or flag requirements, and the registrar provides final approval. Students can view and download their clearance documents, which can also be verified. Administrative actions are recorded through audit logging.",
+
+    techStack: [
+      "React",
+      "Python",
+      "Django",
+      "Django REST Framework",
+      "Django 6",
+      "PostgreSQL",
+      "SimpleJWT"
+    ],
+
+    images: {
+      cover: null,
+      gallery: []
+    },
+
+    links: {
+      github: "https://github.com/nibmangit/UNIVERSITY-CLEARANCE-SYSTEM",
+      demo: null
+    },
+
+    collaboration: {
+      type: "group",
+      role: "Backend Developer, Integration Lead, and Team Coordinator",
+      teamSize: 8,
+      contributors: [
+        "nibmangit",
+        "mkbgeez",
+        "tsionkinde",
+        "5487th",
+        "natanminaleshewa"
+      ]
+    },
+
+    caseStudy: {
+      problem:
+        "Traditional university clearance processes involve multiple offices and approvals, making it difficult to coordinate requirements, monitor progress, and verify completed clearance documents.",
+
+      solution:
+        "Developed a centralized, role-based clearance management system that coordinates student submissions, office-level reviews, registrar approval, document access, verification, and administrative auditing.",
+
+      architecture:
+        "A React frontend communicates with a Django REST Framework backend through REST APIs. PostgreSQL stores application data, SimpleJWT handles authentication, and separate application roles enforce access permissions. The backend is organized into accounts, clearance, and notifications applications, with audit logging handled through the notifications application.",
+
+      features: [
+        "Role-based access control",
+        "Student accounts and clearance access",
+        "Registrar-initiated clearance",
+        "Office-specific clearance reviews",
+        "Office approval and flagging",
+        "Final registrar approval",
+        "Administrative logging and audit trail",
+        "Clearance document viewing",
+        "Clearance document downloading",
+        "Clearance document verification"
+      ],
+
+      challenges: [],
+
+      contributions: [
+        "Developed backend functionality using Django and Django REST Framework",
+        "Implemented role-based access and permissions",
+        "Developed clearance workflow functionality",
+        "Integrated office-level approval and flagging processes",
+        "Implemented registrar final approval workflow",
+        "Contributed to audit logging functionality",
+        "Integrated backend and frontend components",
+        "Led task distribution and team coordination"
+      ],
+
+      learnings: [
+        "Role-based application architecture",
+        "Complex multi-stage approval workflows",
+        "Django REST Framework development",
+        "Authentication and authorization",
+        "Backend and frontend integration",
+        "Audit logging and accountability",
+        "Collaborative software development",
+        "Technical leadership and task coordination"
+      ]
+    }
   }
+
 
 
 

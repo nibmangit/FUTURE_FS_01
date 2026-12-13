@@ -62,3 +62,97 @@ export const PROJECTS = [
 }
 
 ];
+
+export const newPorjects =[
+  {
+    id: "baby-teach",
+    title: "Baby Teach — Alphabet Learning Website",
+
+    classification: "foundation",
+    category: "Educational Website",
+    status: "completed",
+    year: 2025,
+    featured: false,
+
+    shortDescription:
+      "A simple interactive alphabet-learning website designed to help young children recognize letters, explore illustrations, and listen to letter pronunciation.",
+
+    description:
+      "Baby Teach is a beginner-level educational web project designed to introduce young children to the English alphabet. Children can select letters from A to Z, view associated illustrations, read descriptions explaining each letter, and listen to the selected letter through audio controls.",
+
+    techStack: [
+      "HTML5",
+      "CSS3",
+      "JavaScript"
+    ],
+
+    images: {
+      cover: "/projectScreenshots/baby-teach/cover.png",
+      gallery: [
+        {
+          src: "/projectScreenshots/baby-teach/learning-interface.png",
+          alt: "Alphabet learning interface displaying letters and illustrations",
+          caption: "Alphabet Learning Interface"
+        },
+        {
+          src: "/projectScreenshots/baby-teach/interactive-feature.png",
+          alt: "Selected alphabet letter with its description and illustration",
+          caption: "Interactive Letter Learning"
+        },
+        {
+          src: "/projectScreenshots/baby-teach/mobile-view.png",
+          alt: "Baby Teach website displayed on a mobile screen",
+          caption: "Mobile Responsive View"
+        }
+      ]
+    },
+
+    links: {
+      github: null,
+      demo: "https://nibbabyteach.netlify.app/"
+    },
+
+    collaboration: {
+      type: "individual",
+      role: "Sole Developer",
+      contributors: []
+    },
+
+    caseStudy: {
+      problem:
+        "Young children need a simple and engaging way to become familiar with English alphabet letters.",
+
+      solution:
+        "Created an interactive educational website where children can select alphabet letters, explore related illustrations, read descriptions, and listen to letter pronunciation.",
+
+      architecture:
+        "A lightweight frontend application built with HTML, CSS, and JavaScript.",
+
+      features: [
+        "Interactive A–Z alphabet buttons",
+        "Letter selection and associated illustrations",
+        "Switch-controlled letter descriptions",
+        "Audio playback for selected letters",
+        "Responsive interface"
+      ],
+
+      challenges: [],
+
+      contributions: [
+        "Designed and developed the website interface",
+        "Implemented interactive alphabet selection",
+        "Integrated letter illustrations and descriptions",
+        "Implemented audio interaction"
+      ],
+
+      learnings: [
+        "HTML structure and semantic markup",
+        "CSS styling and responsive design",
+        "JavaScript DOM manipulation",
+        "Event handling and interactive UI development"
+      ]
+    }
+  },
+
+
+]

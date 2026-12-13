@@ -153,6 +153,99 @@ export const newPorjects =[
       ]
     }
   },
+  
+  {
+    id: "react-todo-app",
+    title: "Simple React TODO App",
+
+    classification: "foundation",
+    category: "Productivity Application",
+    status: "completed",
+    year: 2025,
+    featured: false,
+
+    shortDescription:
+      "A lightweight React task management application that allows users to add and delete tasks, with localStorage persistence.",
+
+    description:
+      "A beginner-friendly task management application built with React and CSS. Users can add new tasks, delete existing tasks, and retain their task data between browser sessions using localStorage. The interface is designed to work across desktop and mobile devices.",
+
+    techStack: [
+      "React",
+      "JavaScript",
+      "CSS3",
+      "HTML5",
+      "Browser localStorage"
+    ],
+
+    images: {
+      cover: "/projectScreenshots/todo/cover.png",
+      gallery: [
+        {
+          src: "/projectScreenshots/todo/multiple-tasks.png",
+          alt: "TODO application displaying multiple saved tasks",
+          caption: "Task Management Interface"
+        },
+        {
+          src: "/projectScreenshots/todo/task-interaction.png",
+          alt: "TODO application showing task interaction",
+          caption: "Task Interaction"
+        },
+        {
+          src: "/projectScreenshots/todo/mobile-view.png",
+          alt: "Responsive TODO application on a mobile screen",
+          caption: "Mobile Responsive View"
+        }
+      ]
+    },
+
+    links: {
+      github: "https://github.com/nibmangit/todo-app",
+      demo: "https://nibmangit.github.io/todo-app/"
+    },
+
+    collaboration: {
+      type: "individual",
+      role: "Frontend Developer",
+      contributors: []
+    },
+
+    caseStudy: {
+      problem:
+        "Users need a simple way to organize everyday tasks and keep their task lists available when they revisit the application.",
+
+      solution:
+        "Developed a lightweight React application that supports task creation and deletion, with browser localStorage for persistent task storage.",
+
+      architecture:
+        "A client-side React application using component-based UI development and browser localStorage for data persistence.",
+
+      features: [
+        "Add new tasks",
+        "Delete existing tasks",
+        "Persist tasks using localStorage",
+        "Responsive desktop and mobile interface"
+      ],
+
+      challenges: [],
+
+      contributions: [
+        "Developed the application interface using React",
+        "Implemented task creation and deletion",
+        "Integrated localStorage persistence",
+        "Designed responsive layouts"
+      ],
+
+      learnings: [
+        "React components and state management",
+        "JavaScript event handling",
+        "Browser localStorage",
+        "Responsive CSS design",
+        "Building interactive frontend applications"
+      ]
+    }
+  },
+  
 
 
 ]

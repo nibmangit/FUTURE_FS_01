@@ -721,7 +721,133 @@ export const newPorjects =[
       ]
     }
   },
+  
+  {
+    id: "servicehub",
+    title: "ServiceHub — Local Services Marketplace",
+    classification: "professional",
+    category: "Full-Stack Service Marketplace",
+    status: "completed",
+    year: 2026,
+    featured: true,
 
+    shortDescription:
+      "A full-stack service marketplace connecting customers with service providers through service listings, approval workflows, service requests, and real-time communication.",
+
+    description:
+      "ServiceHub is a full-stack local services marketplace built with React and Django. Service providers can create service listings and submit them for administrator approval. Customers can discover approved services, search and filter listings, and submit service requests. Providers can manage incoming requests, accept or reject them, and perform services. The platform also includes role-based access, real-time communication, notifications, and simulated Fayda identity verification for users applying to become service providers.",
+
+    techStack: [
+      "React",
+      "JavaScript",
+      "Vite",
+      "Tailwind CSS v4",
+      "Python",
+      "Django",
+      "Django REST Framework",
+      "Django Channels",
+      "WebSockets",
+      "Redis"
+    ],
+
+    images: {
+      cover: "/projectScreenshots/servicehub/cover.png",
+      gallery: [
+        {
+          src: "/projectScreenshots/servicehub/homepage.png",
+          alt: "ServiceHub homepage displaying available services",
+          caption: "Service Discovery"
+        },
+        {
+          src: "/projectScreenshots/servicehub/service-details.png",
+          alt: "Individual service details page",
+          caption: "Service Details"
+        },
+        {
+          src: "/projectScreenshots/servicehub/provider-dashboard.png",
+          alt: "Service provider dashboard",
+          caption: "Provider Dashboard"
+        },
+        {
+          src: "/projectScreenshots/servicehub/service-request.png",
+          alt: "Customer service request interface",
+          caption: "Service Request Workflow"
+        },
+        {
+          src: "/projectScreenshots/servicehub/mobile-view.png",
+          alt: "Responsive ServiceHub mobile interface",
+          caption: "Mobile Experience"
+        }
+      ]
+    },
+
+    links: {
+      github: "https://github.com/nibmangit/servicehub",
+      demo: "https://servicehub-fro.vercel.app/"
+    },
+
+    collaboration: {
+      type: "individual",
+      role: "Full-Stack Developer",
+      contributors: []
+    },
+
+    caseStudy: {
+      problem:
+        "Customers need a reliable way to discover local service providers and request services, while providers need a platform to publish their services and manage customer requests.",
+
+      solution:
+        "Developed a role-based service marketplace with administrator approval workflows, service discovery, customer requests, provider request management, real-time communication, and simulated Fayda verification.",
+
+      architecture:
+        "React and Vite power the frontend, communicating with a Django REST Framework backend through REST APIs. Django Channels and WebSockets support real-time communication, with Redis supporting the real-time layer. The application uses role-based access to separate customer, provider, and administrator workflows.",
+
+      features: [
+        "User registration and login",
+        "Role-based access for customers, providers, and administrators",
+        "Service provider service creation",
+        "Administrator service review and approval",
+        "Browse approved services",
+        "Search and filter services",
+        "Submit customer service requests",
+        "Provider request acceptance and rejection",
+        "Provider service request management",
+        "Service fulfillment workflow",
+        "Real-time communication using WebSockets",
+        "Notifications for service requests and status changes",
+        "Simulated Fayda identity verification for provider applications",
+        "Responsive mobile interface"
+      ],
+
+      challenges: [],
+
+      contributions: [
+        "Designed and developed the frontend using React",
+        "Developed backend functionality using Django and Django REST Framework",
+        "Implemented role-based access control",
+        "Built service creation and administrator approval workflows",
+        "Developed service discovery and filtering functionality",
+        "Implemented customer service request workflows",
+        "Developed provider request management functionality",
+        "Integrated real-time communication using Django Channels and WebSockets",
+        "Implemented service-related notifications",
+        "Developed simulated Fayda verification workflow",
+        "Built responsive user interfaces"
+      ],
+
+      learnings: [
+        "Full-stack marketplace architecture",
+        "Role-based access control",
+        "Django REST Framework development",
+        "Real-time communication with WebSockets",
+        "Django Channels and Redis",
+        "Multi-role application workflows",
+        "Service request lifecycle management",
+        "Identity verification workflow design",
+        "Responsive frontend development"
+      ]
+    }
+  }
 
 
 

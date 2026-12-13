@@ -847,7 +847,125 @@ export const newPorjects =[
         "Responsive frontend development"
       ]
     }
+  },
+
+  {
+  id: "mini-ecommerce-dashboard",
+  title: "Mini E-Commerce Admin Dashboard",
+  classification: "professional",
+  category: "E-Commerce Administration Dashboard",
+  status: "completed",
+  year: 2025,
+  featured: true,
+
+  shortDescription:
+    "A desktop-focused administration dashboard for managing e-commerce products, categories, orders, users, and business analytics.",
+
+  description:
+    "Mini E-Commerce Dashboard is an administration interface for an e-commerce platform. It provides authenticated administrators with an overview of store analytics and tools to manage products, categories, customer orders, and registered users. The dashboard supports product CRUD operations, order status management, user management, and searchable, filterable, sortable, and paginated records.",
+
+  techStack: [
+    "React",
+    "Vite",
+    "JavaScript",
+    "Tailwind CSS",
+    "React Router",
+    "Context API",
+    "Axios",
+    "Python",
+    "Django",
+    "Django REST Framework",
+    "JWT Authentication",
+    "PostgreSQL",
+    "Cloudinary"
+  ],
+
+  images: {
+    cover: "/projectScreenshots/mini-dashboard/cover.png",
+    gallery: [
+      {
+        src: "/projectScreenshots/mini-dashboard/products.png",
+        alt: "Admin dashboard product management interface",
+        caption: "Product Management"
+      },
+      {
+        src: "/projectScreenshots/mini-dashboard/orders.png",
+        alt: "Admin dashboard order management interface",
+        caption: "Order Management"
+      },
+      {
+        src: "/projectScreenshots/mini-dashboard/users.png",
+        alt: "Admin dashboard registered user management interface",
+        caption: "User Management"
+      }
+    ]
+  },
+
+  links: {
+    github: null,
+    demo: null
+  },
+
+  collaboration: {
+    type: "individual",
+    role: "Frontend Developer",
+    contributors: []
+  },
+
+  caseStudy: {
+    problem:
+      "E-commerce administrators need a centralized interface to monitor store activity and manage products, orders, categories, and customers efficiently.",
+
+    solution:
+      "Developed a desktop-focused administration dashboard featuring analytics, product and category management, order tracking, user management, and advanced record navigation tools.",
+
+    architecture:
+      "A React-based administration interface designed to communicate with e-commerce backend APIs. The project uses a desktop-oriented dashboard layout with authenticated administrative access.",
+
+    features: [
+      "Admin login and authentication",
+      "Dashboard analytics and statistics",
+      "View all products",
+      "Create products",
+      "Edit products",
+      "Delete products",
+      "Product category management",
+      "View customer orders",
+      "Update order status",
+      "View registered users",
+      "Manage or deactivate users",
+      "Search records",
+      "Filter records",
+      "Sort records",
+      "Paginate records"
+    ],
+
+    challenges: [],
+
+    contributions: [
+      "Designed and developed the administration interface",
+      "Implemented admin authentication",
+      "Built dashboard analytics and statistics views",
+      "Developed product CRUD interfaces",
+      "Implemented product category management",
+      "Built order management functionality",
+      "Developed customer user management interfaces",
+      "Implemented search, filtering, sorting, and pagination"
+    ],
+
+    learnings: [
+      "Admin dashboard architecture",
+      "React application development",
+      "CRUD interface design",
+      "Data table management",
+      "Analytics dashboard interfaces",
+      "Authentication and authorization",
+      "Search, filtering, sorting, and pagination",
+      "Desktop-focused interface design"
+    ]
   }
+  }
+
 
 
 

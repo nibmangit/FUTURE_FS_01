@@ -245,7 +245,124 @@ export const newPorjects =[
       ]
     }
   },
-  
+
+  {
+    id: "smart-event-hub",
+    title: "Smart Event Hub",
+
+    classification: "professional",
+    category: "Full-Stack Event Management Platform",
+    status: "completed",
+    year: 2026,
+    featured: true,
+
+    shortDescription:
+      "A full-stack event management platform where users can create, manage, discover, and RSVP to events.",
+
+    description:
+      "Smart Event Hub is a full-stack event management platform developed using React, Tailwind CSS, and Django REST Framework. It allows authenticated users to create, update, and delete their own events, discover events created by other users, manage their profiles, filter available events, and RSVP to events. The application uses JWT authentication and PostgreSQL for data persistence.",
+
+    techStack: [
+      "React",
+      "JavaScript",
+      "Tailwind CSS",
+      "Django",
+      "Django REST Framework",
+      "JWT Authentication",
+      "PostgreSQL"
+    ],
+
+    images: {
+      cover: "/projectScreenshots/event-hub/cover.png",
+      gallery: [
+        {
+          src: "/projectScreenshots/event-hub/homepage.png",
+          alt: "Smart Event Hub homepage displaying available events",
+          caption: "Event Discovery Homepage"
+        },
+        {
+          src: "/projectScreenshots/event-hub/event-details.png",
+          alt: "Event details and RSVP interface",
+          caption: "Event Details"
+        },
+        {
+          src: "/projectScreenshots/event-hub/create-event.png",
+          alt: "Event creation form",
+          caption: "Event Creation"
+        },
+        {
+          src: "/projectScreenshots/event-hub/user-dashboard.png",
+          alt: "User dashboard for managing events",
+          caption: "User Dashboard"
+        },
+        {
+          src: "/projectScreenshots/event-hub/mobile-view.png",
+          alt: "Smart Event Hub responsive mobile interface",
+          caption: "Mobile Responsive View"
+        }
+      ]
+    },
+
+    links: {
+      frontend: "https://github.com/nibmangit/Event-hub-frontend",
+      backend: "https://github.com/nibmangit/Event-hub-backend",
+      demo: "https://event-hub-front.netlify.app/"
+    },
+
+    collaboration: {
+      type: "individual",
+      role: "Full-Stack Developer",
+      contributors: []
+    },
+
+    caseStudy: {
+      problem:
+        "Discovering and managing events can be difficult without a centralized platform where users can publish events and interact with other event organizers.",
+
+      solution:
+        "Developed a full-stack event management platform that allows users to publish and manage events, explore community events, maintain profiles, and RSVP to events.",
+
+      architecture:
+        "React frontend communicates with a Django REST Framework backend through REST APIs. JWT handles authentication, while PostgreSQL stores application data.",
+
+      features: [
+        "User registration and authentication",
+        "JWT-based authentication",
+        "User profile management",
+        "Create events",
+        "Update owned events",
+        "Delete owned events",
+        "Browse community events",
+        "Filter events",
+        "RSVP to events"
+      ],
+
+      challenges: [],
+
+      contributions: [
+        "Designed and developed the React frontend",
+        "Implemented backend functionality using Django REST Framework",
+        "Developed REST API integration",
+        "Implemented JWT authentication",
+        "Integrated PostgreSQL data persistence",
+        "Built event management and RSVP workflows",
+        "Developed responsive user interfaces"
+      ],
+
+      learnings: [
+        "Full-stack application architecture",
+        "React frontend development",
+        "Django REST Framework API development",
+        "JWT authentication",
+        "PostgreSQL database integration",
+        "REST API communication",
+        "User authentication and authorization",
+        "Building responsive applications"
+      ]
+    }
+  },
+
+
 
 
 ]

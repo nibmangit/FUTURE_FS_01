@@ -362,6 +362,140 @@ export const newPorjects =[
     }
   },
 
+  {
+    id: "qa-student-platform",
+    title: "Q&A Student Platform",
+    classification: "professional",
+    category: "Full-Stack Community & Discussion Platform",
+    status: "completed",
+    year: 2025,
+    featured: true,
+
+    shortDescription:
+      "A full-stack student Q&A platform featuring real-time discussions, reputation points, announcements, and secure authentication.",
+
+    description:
+      "A full-stack question-and-answer platform built with React and Django REST Framework. Students can ask questions, submit answers, interact through likes and dislikes, and participate in real-time, question-specific discussion rooms. The platform includes JWT authentication, Google OAuth, email password recovery, notifications, reputation points, badges, and announcements.",
+
+    techStack: [
+      "React",
+      "JavaScript",
+      "React Router",
+      "Axios",
+      "Tailwind CSS",
+      "Python",
+      "Django",
+      "Django REST Framework",
+      "JWT Authentication",
+      "Google OAuth",
+      "Django Channels",
+      "WebSockets",
+      "Redis",
+      "PostgreSQL",
+      "SQLite"
+    ],
+
+    images: {
+      cover: "/projectScreenshots/qanda/cover.png",
+      gallery: [
+        {
+          src: "/projectScreenshots/qanda/questions.png",
+          alt: "Q&A platform displaying student questions",
+          caption: "Question Feed"
+        },
+        {
+          src: "/projectScreenshots/qanda/question-details.png",
+          alt: "Question details and submitted answers",
+          caption: "Questions and Answers"
+        },
+        {
+          src: "/projectScreenshots/qanda/discussion-room.png",
+          alt: "Real-time discussion room for a question",
+          caption: "Real-Time Discussion"
+        },
+        {
+          src: "/projectScreenshots/qanda/user-profile.png",
+          alt: "User profile with reputation information",
+          caption: "User Profile and Reputation"
+        },
+        {
+          src: "/projectScreenshots/qanda/mobile-view.png",
+          alt: "Q&A platform displayed on a mobile screen",
+          caption: "Responsive Mobile Interface"
+        }
+      ]
+    },
+
+    links: {
+      frontend: "https://github.com/nibmangit/QandA-Platform",
+      backend: "https://github.com/nibmangit/Q-A-backend",
+      demo: "https://qand-a-platform.vercel.app/"
+    },
+
+    collaboration: {
+      type: "individual",
+      role: "Full-Stack Developer",
+      contributors: []
+    },
+
+    caseStudy: {
+      problem:
+        "Students need a centralized platform where they can ask academic questions, share knowledge, discuss problems, and receive feedback from other students.",
+
+      solution:
+        "Developed a full-stack student community platform combining question-and-answer functionality, real-time discussion rooms, reputation features, and platform announcements.",
+
+      architecture:
+        "React frontend communicates with a Django REST Framework backend through REST APIs. JWT and Google OAuth provide authentication. Django Channels and WebSockets support real-time discussions. Redis supports the real-time communication layer. PostgreSQL is used in production, while SQLite is used during development.",
+
+      features: [
+        "User registration and login",
+        "JWT authentication",
+        "Google OAuth authentication",
+        "Create, edit, and delete questions",
+        "Submit answers to questions",
+        "Question-specific discussion rooms",
+        "Real-time communication using WebSockets",
+        "Django Channels integration",
+        "Role-based discussion room permissions",
+        "Like and dislike questions and answers",
+        "Reputation points system",
+        "User badges",
+        "Notifications",
+        "Email-based password recovery",
+        "Question search and filtering",
+        "Platform announcements"
+      ],
+
+      challenges: [],
+
+      contributions: [
+        "Designed and developed the React frontend",
+        "Developed backend functionality using Django and Django REST Framework",
+        "Implemented JWT and Google OAuth authentication",
+        "Built question and answer management functionality",
+        "Implemented real-time discussion rooms using Django Channels and WebSockets",
+        "Implemented role-based discussion room permissions",
+        "Integrated reputation, points, and badges",
+        "Developed notification and announcement functionality",
+        "Implemented email password recovery",
+        "Integrated PostgreSQL and SQLite database configurations"
+      ],
+
+      learnings: [
+        "Full-stack application architecture",
+        "Advanced Django REST Framework development",
+        "Real-time communication using WebSockets",
+        "Django Channels and Redis integration",
+        "Authentication and authorization",
+        "OAuth integration",
+        "Role-based permissions",
+        "Database configuration and management",
+        "Building interactive community platforms"
+      ]
+    }
+  },
+  
 
 
 

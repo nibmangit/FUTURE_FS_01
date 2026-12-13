@@ -71,7 +71,7 @@ export const newPorjects =[
     classification: "foundation",
     category: "Educational Website",
     status: "completed",
-    year: 2025,
+    year: 2024,
     featured: false,
 
     shortDescription:
@@ -253,7 +253,7 @@ export const newPorjects =[
     classification: "professional",
     category: "Full-Stack Event Management Platform",
     status: "completed",
-    year: 2026,
+    year: 2025,
     featured: true,
 
     shortDescription:
@@ -368,7 +368,7 @@ export const newPorjects =[
     classification: "professional",
     category: "Full-Stack Community & Discussion Platform",
     status: "completed",
-    year: 2025,
+    year: 2026,
     featured: true,
 
     shortDescription:
@@ -495,7 +495,130 @@ export const newPorjects =[
       ]
     }
   },
-  
+
+  {
+    id: "mini-tech-store",
+    title: "Mini Tech E-Commerce Store",
+    classification: "professional",
+    category: "Full-Stack E-Commerce Platform",
+    status: "completed",
+    year: 2025,
+    featured: true,
+
+    shortDescription:
+      "A full-stack e-commerce platform where customers can discover products, manage shopping carts, place orders, and pay securely through Chapa.",
+
+    description:
+      "Mini Tech is a full-stack e-commerce platform built with React and Django REST Framework. Customers can browse products, view product details, search and filter available products, create accounts, and authenticate using JWT. The platform supports shopping cart management, checkout, order placement, and Chapa payment integration. Customers can also view their order history and track order status.",
+
+    techStack: [
+      "React",
+      "Vite",
+      "JavaScript",
+      "Tailwind CSS",
+      "React Router",
+      "Context API",
+      "Axios",
+      "Python",
+      "Django",
+      "Django REST Framework",
+      "JWT Authentication",
+      "PostgreSQL",
+      "Cloudinary",
+      "Chapa Payment Integration"
+    ],
+
+    images: {
+      cover: "/projectScreenshots/minitech/cover.png",
+      gallery: [
+        {
+          src: "/projectScreenshots/minitech/products.png",
+          alt: "Mini Tech storefront displaying available products",
+          caption: "Product Discovery"
+        },
+        {
+          src: "/projectScreenshots/minitech/product-details.png",
+          alt: "Product details page",
+          caption: "Product Details"
+        },
+        {
+          src: "/projectScreenshots/minitech/cart-checkout.png",
+          alt: "Shopping cart and checkout interface",
+          caption: "Shopping Cart and Checkout"
+        },
+        {
+          src: "/projectScreenshots/minitech/mobile-view.png",
+          alt: "Mini Tech storefront displayed on a mobile screen",
+          caption: "Responsive Mobile Interface"
+        }
+      ]
+    },
+
+    links: {
+      github: "https://github.com/nibmangit/FUTURE_FS_02",
+      demo: "https://future-fs-02-mini-store.vercel.app/"
+    },
+
+    collaboration: {
+      type: "individual",
+      role: "Full-Stack Developer",
+      contributors: []
+    },
+
+    caseStudy: {
+      problem:
+        "Customers need a convenient online shopping experience where they can discover products, manage purchases, and complete orders through an integrated payment process.",
+
+      solution:
+        "Developed a full-stack e-commerce application with product discovery, customer authentication, shopping cart management, checkout, Chapa payments, and order tracking.",
+
+      architecture:
+        "React and Vite power the customer-facing frontend, which communicates with a Django REST Framework backend through REST APIs. JWT handles authentication, PostgreSQL stores application data, Cloudinary supports product media, and Chapa provides payment integration.",
+
+      features: [
+        "Browse available products",
+        "View individual product details",
+        "Search products",
+        "Filter products",
+        "Customer registration and login",
+        "JWT authentication",
+        "Add products to cart",
+        "Update cart item quantities",
+        "Remove items from cart",
+        "Checkout and place orders",
+        "Chapa payment integration",
+        "View order history",
+        "Track order status"
+      ],
+
+      challenges: [],
+
+      contributions: [
+        "Developed the customer-facing React application",
+        "Implemented backend functionality using Django REST Framework",
+        "Integrated frontend and backend through REST APIs",
+        "Implemented JWT-based customer authentication",
+        "Developed product browsing and filtering functionality",
+        "Implemented shopping cart management",
+        "Developed checkout and order placement workflows",
+        "Integrated Chapa payment processing",
+        "Implemented customer order history and status tracking",
+        "Configured PostgreSQL database deployment"
+      ],
+
+      learnings: [
+        "Full-stack e-commerce architecture",
+        "React application development",
+        "Django REST Framework",
+        "JWT authentication",
+        "Shopping cart and order management",
+        "Payment gateway integration",
+        "PostgreSQL database management",
+        "Frontend and backend deployment"
+      ]
+    }
+  },
+
 
 
 

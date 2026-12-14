@@ -63,7 +63,7 @@ export const PROJECTS = [
 
 ];
 
-export const newPorjects =[
+export const newProjects =[
   {
     id: "baby-teach",
     title: "Baby Teach — Alphabet Learning Website",
@@ -1109,135 +1109,244 @@ export const newPorjects =[
     }
   },
 
-{
-  id: "bingo-telegram-mini-app",
-  title: "Bingo Telegram Mini App",
-  classification: "collaborative",
-  category: "Mobile Application",
-  status: "in-progress",
-  year: 2026,
-  featured: true,
+  {
+    id: "bingo-telegram-mini-app",
+    title: "Bingo Telegram Mini App",
+    classification: "collaborative",
+    category: "Mobile Application",
+    status: "in-progress",
+    year: 2026,
+    featured: true,
 
-  shortDescription:
-    "A mobile-first Telegram Bingo gaming application featuring scheduled games, ticket purchasing, real-time gameplay, multilingual audio announcements, and automated winner detection.",
+    shortDescription:
+      "A mobile-first Telegram Bingo gaming application featuring scheduled games, ticket purchasing, real-time gameplay, multilingual audio announcements, and automated winner detection.",
 
-  description:
-    "A collaborative Telegram Mini App project designed for real-world Bingo gaming. Players can browse available games, purchase tickets, participate in scheduled live games, monitor their tickets in real time, and receive rewards when their tickets match the winning patterns. The application supports Amharic and English number announcements, wallet requests, player profiles, and winnings-based rankings.",
+    description:
+      "A collaborative Telegram Mini App project designed for real-world Bingo gaming. Players can browse available games, purchase tickets, participate in scheduled live games, monitor their tickets in real time, and receive rewards when their tickets match the winning patterns. The application supports Amharic and English number announcements, wallet requests, player profiles, and winnings-based rankings.",
 
-  techStack: [
-    "React",
-    "JavaScript",
-    "Tailwind CSS",
-    "React Context API",
-    "Socket.IO",
-    "Backend API Integration",
-    "Telegram Mini Apps"
-  ],
+    techStack: [
+      "React",
+      "JavaScript",
+      "Tailwind CSS",
+      "React Context API",
+      "Socket.IO",
+      "Backend API Integration",
+      "Telegram Mini Apps"
+    ],
 
-  images: {
-    cover: {
-      src: "/projectScreenshots/bingo-mini-app/cover.png",
-      alt: "Bingo Telegram Mini App home screen",
-      caption: "The mobile-first Bingo gaming experience"
+    images: {
+      cover: {
+        src: "/projectScreenshots/bingo-mini-app/cover.png",
+        alt: "Bingo Telegram Mini App home screen",
+        caption: "The mobile-first Bingo gaming experience"
+      },
+      gallery: [
+        {
+          src: "/projectScreenshots/bingo-mini-app/game-interface.png",
+          alt: "Bingo game ticket selection interface",
+          caption: "Game interface and ticket selection"
+        },
+        {
+          src: "/projectScreenshots/bingo-mini-app/live-play.png",
+          alt: "Live Bingo gameplay interface",
+          caption: "Real-time Bingo gameplay"
+        },
+        {
+          src: "/projectScreenshots/bingo-mini-app/wallet.png",
+          alt: "Bingo wallet interface",
+          caption: "Wallet and transaction requests"
+        }
+      ]
     },
-    gallery: [
-      {
-        src: "/projectScreenshots/bingo-mini-app/game-interface.png",
-        alt: "Bingo game ticket selection interface",
-        caption: "Game interface and ticket selection"
+
+    links: {
+      github: null,
+      telegram: "https://t.me/ethiopia_game_zone_bot"
+    },
+
+    collaboration: {
+      type: "group",
+      teamSize: 2,
+      role: "Frontend Developer",
+      contributors: [
+        "nibmangit",
+        "minyamirkelemu"
+      ]
+    },
+
+    caseStudy: {
+      problem:
+        "Provide an accessible mobile Bingo gaming experience through Telegram, with scheduled games, ticket management, multilingual announcements, and real-time gameplay.",
+
+      solution:
+        "Developed a mobile-first Telegram Mini App interface using React and Tailwind CSS, organized with multiple React Context providers for application state and integrated with a backend through APIs and Socket.IO.",
+
+      architecture: [
+        "React-based mobile frontend",
+        "Context-based state management",
+        "Authentication, wallet, game, and UI contexts",
+        "Backend API communication",
+        "Socket.IO real-time communication"
+      ],
+
+      features: [
+        "Browse available Bingo games",
+        "Select numbers and purchase tickets",
+        "Scheduled automatic gameplay",
+        "Automatic checking of purchased tickets",
+        "Winning-pattern detection",
+        "Automatic winner reward handling",
+        "Live called-number display",
+        "Audio announcements in Amharic and English",
+        "Mute and unmute audio",
+        "Automatic marking of called numbers on purchased tickets",
+        "Multiple ticket monitoring during live games",
+        "Manual deposit requests",
+        "Manual withdrawal requests",
+        "User profiles and account information",
+        "Personal promo codes",
+        "Game rules",
+        "Winnings-based player rankings",
+        "Language settings",
+        "Support functionality"
+      ],
+
+      challenges:
+        "Organizing frontend state across multiple application contexts and implementing real-time gameplay interactions while backend development and frontend integration are ongoing.",
+
+      contributions: [
+        "Developed the mobile-first frontend using React and Tailwind CSS",
+        "Structured application state using dedicated React contexts",
+        "Worked on authentication, wallet, UI, and game contexts",
+        "Implemented Bingo ticket selection and gameplay interfaces",
+        "Integrated real-time gameplay functionality using Socket.IO",
+        "Collaborated with the backend developer during ongoing integration"
+      ],
+
+      learnings: [
+        "React Context API architecture",
+        "Real-time application development with Socket.IO",
+        "Mobile-first Telegram Mini App development",
+        "Frontend and backend integration",
+        "Managing complex application state",
+        "Collaborative development and integration"
+      ]
+    }
+  },
+
+  {
+    id: "bingo-dashboard",
+    title: "Bingo Administration Dashboard",
+    classification: "collaborative",
+    category: "Admin Dashboard",
+    status: "in-progress",
+    year: 2026,
+    featured: false,
+
+    shortDescription:
+      "A centralized administration dashboard for monitoring a Bingo gaming platform, managing financial requests, and controlling promotional campaigns.",
+
+    description:
+      "A collaborative admin dashboard designed to provide platform administrators with an overview of gaming activity, financial operations, and promotional campaigns. It includes platform statistics, deposit and withdrawal request management, transaction history, and promotion controls. The dashboard is currently under development, with backend integration planned.",
+
+    techStack: [
+      "React",
+      "JavaScript",
+      "Tailwind CSS",
+      "React Context API"
+    ],
+
+    images: {
+      cover: {
+        src: "/projectScreenshots/bingo-dashboard/cover.png",
+        alt: "Bingo administration dashboard overview",
+        caption: "Platform statistics and operational overview"
       },
-      {
-        src: "/projectScreenshots/bingo-mini-app/live-play.png",
-        alt: "Live Bingo gameplay interface",
-        caption: "Real-time Bingo gameplay"
-      },
-      {
-        src: "/projectScreenshots/bingo-mini-app/wallet.png",
-        alt: "Bingo wallet interface",
-        caption: "Wallet and transaction requests"
-      }
-    ]
+      gallery: [
+        {
+          src: "/projectScreenshots/bingo-dashboard/management.png",
+          alt: "Bingo finance management interface",
+          caption: "Deposit, withdrawal, and transaction management"
+        },
+        {
+          src: "/projectScreenshots/bingo-dashboard/promotion.png",
+          alt: "Bingo promotion management interface",
+          caption: "Promotional campaigns and promo-code management"
+        }
+      ]
+    },
+
+    links: {
+      github: null,
+      demo: null
+    },
+
+    collaboration: {
+      type: "group",
+      teamSize: 2,
+      role: "Frontend Developer",
+      contributors: [
+        "nibmangit",
+        "minyamirkelemu"
+      ]
+    },
+
+    caseStudy: {
+      problem:
+        "Provide administrators with a centralized interface to monitor platform activity, manage financial requests, and control promotional campaigns.",
+
+      solution:
+        "Developed a React-based administration dashboard with a structured interface, reusable state management through React Context API, and Tailwind CSS styling. Backend integration is planned with the related Bingo Telegram Mini App.",
+
+      architecture: [
+        "React-based admin frontend",
+        "Tailwind CSS interface styling",
+        "Context-based application state management",
+        "Planned integration with the Bingo platform backend"
+      ],
+
+      features: [
+        "Platform performance overview",
+        "Total player statistics",
+        "Revenue summary",
+        "Pending deposit statistics",
+        "Active game statistics",
+        "Financial overview",
+        "Platform operational status",
+        "Recent platform activity",
+        "View deposit requests",
+        "View withdrawal requests",
+        "Approve or reject financial requests",
+        "View transaction history",
+        "Create promotional campaigns",
+        "Create and manage promo codes",
+        "Activate and deactivate promotions",
+        "View promo-code usage",
+        "Monitor promotion statistics"
+      ],
+
+      challenges:
+        "Designing an administration interface that organizes platform statistics, financial operations, and promotional management into a clear and maintainable structure while preparing for future backend integration.",
+
+      contributions: [
+        "Developed the dashboard frontend using React",
+        "Designed the interface using Tailwind CSS",
+        "Organized application state using React Context API",
+        "Developed the platform overview interface",
+        "Implemented finance management interfaces",
+        "Developed promotional campaign and promo-code management interfaces",
+        "Collaborated with the teammate on the shared Bingo platform"
+      ],
+
+      learnings: [
+        "Admin dashboard architecture",
+        "React Context API state management",
+        "Financial management interface design",
+        "Promotional campaign management interfaces",
+        "Collaborative frontend development",
+        "Preparing frontend applications for backend integration"
+      ]
+    }
   },
-
-  links: {
-    github: null,
-    telegram: "https://t.me/ethiopia_game_zone_bot"
-  },
-
-  collaboration: {
-    type: "group",
-    teamSize: 2,
-    role: "Frontend Developer",
-    contributors: [
-      "nibmangit",
-      "minyamirkelemu"
-    ]
-  },
-
-  caseStudy: {
-    problem:
-      "Provide an accessible mobile Bingo gaming experience through Telegram, with scheduled games, ticket management, multilingual announcements, and real-time gameplay.",
-
-    solution:
-      "Developed a mobile-first Telegram Mini App interface using React and Tailwind CSS, organized with multiple React Context providers for application state and integrated with a backend through APIs and Socket.IO.",
-
-    architecture: [
-      "React-based mobile frontend",
-      "Context-based state management",
-      "Authentication, wallet, game, and UI contexts",
-      "Backend API communication",
-      "Socket.IO real-time communication"
-    ],
-
-    features: [
-      "Browse available Bingo games",
-      "Select numbers and purchase tickets",
-      "Scheduled automatic gameplay",
-      "Automatic checking of purchased tickets",
-      "Winning-pattern detection",
-      "Automatic winner reward handling",
-      "Live called-number display",
-      "Audio announcements in Amharic and English",
-      "Mute and unmute audio",
-      "Automatic marking of called numbers on purchased tickets",
-      "Multiple ticket monitoring during live games",
-      "Manual deposit requests",
-      "Manual withdrawal requests",
-      "User profiles and account information",
-      "Personal promo codes",
-      "Game rules",
-      "Winnings-based player rankings",
-      "Language settings",
-      "Support functionality"
-    ],
-
-    challenges:
-      "Organizing frontend state across multiple application contexts and implementing real-time gameplay interactions while backend development and frontend integration are ongoing.",
-
-    contributions: [
-      "Developed the mobile-first frontend using React and Tailwind CSS",
-      "Structured application state using dedicated React contexts",
-      "Worked on authentication, wallet, UI, and game contexts",
-      "Implemented Bingo ticket selection and gameplay interfaces",
-      "Integrated real-time gameplay functionality using Socket.IO",
-      "Collaborated with the backend developer during ongoing integration"
-    ],
-
-    learnings: [
-      "React Context API architecture",
-      "Real-time application development with Socket.IO",
-      "Mobile-first Telegram Mini App development",
-      "Frontend and backend integration",
-      "Managing complex application state",
-      "Collaborative development and integration"
-    ]
-  }
-}
-
-
-
-
-
-
 
 ]

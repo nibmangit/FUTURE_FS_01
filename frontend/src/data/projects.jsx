@@ -965,7 +965,7 @@ export const newPorjects =[
     ]
   }
   },
-
+  
   {
     id: "university-clearance-system",
     title: "University Clearance Management System",
@@ -976,24 +976,52 @@ export const newPorjects =[
     featured: true,
 
     shortDescription:
-      "A role-based university clearance management system that coordinates student clearance across multiple university offices, with registrar approval, document verification, and audit logging.",
+      "A role-based university clearance management system that coordinates student clearance across multiple university offices, with registrar approval, document verification, notifications, and audit logging.",
 
     description:
-      "Developed during the INSA Summer Camp as a collaborative project involving eight team members. The system digitizes the university clearance process through role-based access for students, office officers, registrars, and administrators. The registrar initiates clearance, individual offices review and approve or flag requirements, and the registrar provides final approval. Students can view and download their clearance documents, which can also be verified. Administrative actions are recorded through audit logging.",
+      "Developed during the INSA Summer Camp as a collaborative project involving eight team members. The system digitizes the university clearance process through role-based access for students, office officers, registrars, and administrators. Student information is represented using simulated data based on the university's existing Student Information Management System (SIMS). The registrar initiates clearance, individual offices review and approve or flag requirements with comments or reasons, and the registrar provides final approval. Students can track clearance progress and view or download their approved clearance documents. Each document can be verified using a unique verification code entered through the system's verification interface. The platform also includes notifications and administrative audit logging.",
 
     techStack: [
       "React",
+      "JavaScript",
       "Python",
-      "Django",
-      "Django REST Framework",
       "Django 6",
+      "Django REST Framework",
       "PostgreSQL",
-      "SimpleJWT"
+      "SimpleJWT",
+      "JWT Authentication",
+      "Session Handling"
     ],
 
     images: {
-      cover: null,
-      gallery: []
+      cover: "/projectScreenshots/university-clearance/cover.png",
+      gallery: [
+        {
+          src: "/projectScreenshots/university-clearance/student-dashboard.png",
+          alt: "Student dashboard displaying clearance progress and status",
+          caption: "Student Clearance Dashboard"
+        },
+        {
+          src: "/projectScreenshots/university-clearance/office-review.png",
+          alt: "University office interface for reviewing and flagging clearance requests",
+          caption: "Office Review and Approval"
+        },
+        {
+          src: "/projectScreenshots/university-clearance/registrar-dashboard.png",
+          alt: "Registrar dashboard for initiating and managing clearance workflows",
+          caption: "Registrar Dashboard"
+        },
+        {
+          src: "/projectScreenshots/university-clearance/admin-audit.png",
+          alt: "Administrative audit logs showing recorded system activities",
+          caption: "Administrative Audit Logs"
+        },
+        {
+          src: "/projectScreenshots/university-clearance/clearance-document.png",
+          alt: "Clearance document with its verification interface",
+          caption: "Clearance Document and Verification"
+        }
+      ]
     },
 
     links: {
@@ -1016,52 +1044,196 @@ export const newPorjects =[
 
     caseStudy: {
       problem:
-        "Traditional university clearance processes involve multiple offices and approvals, making it difficult to coordinate requirements, monitor progress, and verify completed clearance documents.",
+        "Traditional university clearance processes involve multiple offices and approval stages, making it difficult to coordinate requirements, monitor student progress, maintain accountability, and verify completed clearance documents.",
 
       solution:
-        "Developed a centralized, role-based clearance management system that coordinates student submissions, office-level reviews, registrar approval, document access, verification, and administrative auditing.",
+        "Developed a centralized, role-based clearance management system that coordinates student information, office-level reviews, registrar approval, clearance document generation, unique-code-based verification, notifications, and administrative auditing.",
 
       architecture:
-        "A React frontend communicates with a Django REST Framework backend through REST APIs. PostgreSQL stores application data, SimpleJWT handles authentication, and separate application roles enforce access permissions. The backend is organized into accounts, clearance, and notifications applications, with audit logging handled through the notifications application.",
+        "A React frontend communicates with a Django REST Framework backend through REST APIs. PostgreSQL stores application data, while JWT authentication with session handling manages authenticated access. Role-based permissions separate student, office officer, registrar, and administrator workflows. The backend is organized into accounts, clearance, and notifications applications, with audit logging handled through the notifications application. Student information uses simulated data based on the university's existing SIMS rather than a live SIMS integration.",
 
       features: [
         "Role-based access control",
-        "Student accounts and clearance access",
+        "Student data represented using simulated university SIMS data",
+        "JWT authentication with session handling",
+        "Separate dashboards for students, office officers, registrars, and administrators",
         "Registrar-initiated clearance",
-        "Office-specific clearance reviews",
-        "Office approval and flagging",
+        "Office-specific access permissions",
+        "Office-level clearance review and approval",
+        "Clearance flagging with comments and reasons",
+        "Student clearance progress tracking",
+        "Registrar clearance request management",
         "Final registrar approval",
-        "Administrative logging and audit trail",
+        "Clearance document generation",
         "Clearance document viewing",
         "Clearance document downloading",
-        "Clearance document verification"
+        "Unique verification code generation",
+        "Clearance verification through a code input field",
+        "Administrative activity logging",
+        "Audit log inspection",
+        "Notifications for clearance status changes"
       ],
 
       challenges: [],
 
       contributions: [
-        "Developed backend functionality using Django and Django REST Framework",
-        "Implemented role-based access and permissions",
-        "Developed clearance workflow functionality",
-        "Integrated office-level approval and flagging processes",
-        "Implemented registrar final approval workflow",
-        "Contributed to audit logging functionality",
+        "Led backend development using Django and Django REST Framework",
+        "Designed and implemented role-based access control and permissions",
+        "Developed student, office officer, registrar, and administrator workflows",
+        "Implemented registrar-initiated clearance and final approval processes",
+        "Developed office-specific clearance review and flagging functionality",
+        "Implemented clearance progress tracking",
+        "Developed clearance document access and verification functionality",
+        "Implemented unique-code-based document verification",
+        "Contributed to administrative audit logging",
+        "Integrated notification functionality",
         "Integrated backend and frontend components",
-        "Led task distribution and team coordination"
+        "Coordinated team tasks and distributed development responsibilities",
+        "Managed branch-based development and pull request integration"
       ],
 
       learnings: [
         "Role-based application architecture",
         "Complex multi-stage approval workflows",
         "Django REST Framework development",
+        "JWT authentication and session handling",
         "Authentication and authorization",
-        "Backend and frontend integration",
+        "Office-specific permission design",
+        "Document generation and verification workflows",
         "Audit logging and accountability",
-        "Collaborative software development",
-        "Technical leadership and task coordination"
+        "Backend and frontend integration",
+        "Collaborative Git and GitHub workflows",
+        "Technical leadership and task coordination",
+        "Building institutional management systems"
       ]
     }
+  },
+
+{
+  id: "bingo-telegram-mini-app",
+  title: "Bingo Telegram Mini App",
+  classification: "collaborative",
+  category: "Mobile Application",
+  status: "in-progress",
+  year: 2026,
+  featured: true,
+
+  shortDescription:
+    "A mobile-first Telegram Bingo gaming application featuring scheduled games, ticket purchasing, real-time gameplay, multilingual audio announcements, and automated winner detection.",
+
+  description:
+    "A collaborative Telegram Mini App project designed for real-world Bingo gaming. Players can browse available games, purchase tickets, participate in scheduled live games, monitor their tickets in real time, and receive rewards when their tickets match the winning patterns. The application supports Amharic and English number announcements, wallet requests, player profiles, and winnings-based rankings.",
+
+  techStack: [
+    "React",
+    "JavaScript",
+    "Tailwind CSS",
+    "React Context API",
+    "Socket.IO",
+    "Backend API Integration",
+    "Telegram Mini Apps"
+  ],
+
+  images: {
+    cover: {
+      src: "/projectScreenshots/bingo-mini-app/cover.png",
+      alt: "Bingo Telegram Mini App home screen",
+      caption: "The mobile-first Bingo gaming experience"
+    },
+    gallery: [
+      {
+        src: "/projectScreenshots/bingo-mini-app/game-interface.png",
+        alt: "Bingo game ticket selection interface",
+        caption: "Game interface and ticket selection"
+      },
+      {
+        src: "/projectScreenshots/bingo-mini-app/live-play.png",
+        alt: "Live Bingo gameplay interface",
+        caption: "Real-time Bingo gameplay"
+      },
+      {
+        src: "/projectScreenshots/bingo-mini-app/wallet.png",
+        alt: "Bingo wallet interface",
+        caption: "Wallet and transaction requests"
+      }
+    ]
+  },
+
+  links: {
+    github: null,
+    telegram: "https://t.me/ethiopia_game_zone_bot"
+  },
+
+  collaboration: {
+    type: "group",
+    teamSize: 2,
+    role: "Frontend Developer",
+    contributors: [
+      "nibmangit",
+      "minyamirkelemu"
+    ]
+  },
+
+  caseStudy: {
+    problem:
+      "Provide an accessible mobile Bingo gaming experience through Telegram, with scheduled games, ticket management, multilingual announcements, and real-time gameplay.",
+
+    solution:
+      "Developed a mobile-first Telegram Mini App interface using React and Tailwind CSS, organized with multiple React Context providers for application state and integrated with a backend through APIs and Socket.IO.",
+
+    architecture: [
+      "React-based mobile frontend",
+      "Context-based state management",
+      "Authentication, wallet, game, and UI contexts",
+      "Backend API communication",
+      "Socket.IO real-time communication"
+    ],
+
+    features: [
+      "Browse available Bingo games",
+      "Select numbers and purchase tickets",
+      "Scheduled automatic gameplay",
+      "Automatic checking of purchased tickets",
+      "Winning-pattern detection",
+      "Automatic winner reward handling",
+      "Live called-number display",
+      "Audio announcements in Amharic and English",
+      "Mute and unmute audio",
+      "Automatic marking of called numbers on purchased tickets",
+      "Multiple ticket monitoring during live games",
+      "Manual deposit requests",
+      "Manual withdrawal requests",
+      "User profiles and account information",
+      "Personal promo codes",
+      "Game rules",
+      "Winnings-based player rankings",
+      "Language settings",
+      "Support functionality"
+    ],
+
+    challenges:
+      "Organizing frontend state across multiple application contexts and implementing real-time gameplay interactions while backend development and frontend integration are ongoing.",
+
+    contributions: [
+      "Developed the mobile-first frontend using React and Tailwind CSS",
+      "Structured application state using dedicated React contexts",
+      "Worked on authentication, wallet, UI, and game contexts",
+      "Implemented Bingo ticket selection and gameplay interfaces",
+      "Integrated real-time gameplay functionality using Socket.IO",
+      "Collaborated with the backend developer during ongoing integration"
+    ],
+
+    learnings: [
+      "React Context API architecture",
+      "Real-time application development with Socket.IO",
+      "Mobile-first Telegram Mini App development",
+      "Frontend and backend integration",
+      "Managing complex application state",
+      "Collaborative development and integration"
+    ]
   }
+}
+
 
 
 

@@ -1,55 +1,227 @@
-
+import { useEffect, useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import {
   ArrowLeft,
+  ArrowRight,
   ArrowUpRight,
+  BookOpen,
+  CheckCircle2,
+  Code2,
+  ExternalLink,
   Github,
   Globe,
-  ExternalLink,
   Layers3,
-  CheckCircle2,
   Lightbulb,
-  Code2,
-  Users,
   Target,
-  BookOpen,
+  Users,
 } from "lucide-react";
 
 import { newProjects } from "../data/projects";
 
+const normalizeGithubUrl = (value) => {
+  if (!value || typeof value !== "string") return null;
+  const trimmed = value.trim();
+  if (!trimmed) return null;
+
+  if (/^https?:\/\//i.test(trimmed)) {
+    return trimmed;
+  }
+
+  const handle = trimmed
+    .replace(/^@+/, "")
+    .replace(/^github\.com\//i, "")
+    .trim();
+  if (!handle) return null;
+
+  return `https://github.com/${handle}`;
+};
+
+const formatContributorLabel = (contributor) => {
+  if (typeof contributor === "string") {
+    const cleaned = contributor.trim();
+    if (/^https?:\/\//i.test(cleaned)) {
+      const slug = cleaned.replace(/\/+$/, "").split("/").pop();
+      return slug ? `@${slug}` : cleaned;
+    }
+    return cleaned.startsWith("@") ? cleaned : `@${cleaned}`;
+  }
+
+  if (contributor && typeof contributor === "object") {
+    if (contributor.name) return contributor.name;
+    const rawHandle =
+      contributor.username || contributor.github || contributor.url;
+    if (rawHandle) {
+      return formatContributorLabel(rawHandle);
+    }
+  }
+
+  return "Contributor";
+};
+
+const resolveContributorGithub = (contributor) => {
+  if (typeof contributor === "string") {
+    return normalizeGithubUrl(contributor);
+  }
+
+  if (contributor && typeof contributor === "object") {
+    return (
+      normalizeGithubUrl(contributor.github) ||
+      normalizeGithubUrl(contributor.url) ||
+      normalizeGithubUrl(contributor.username)
+    );
+  }
+
+  return null;
+};
+
+const Section = ({ title, icon: Icon, className = "", children }) => (
+  <section
+    className={`flex h-full flex-col rounded-2xl border border-white/10 bg-zinc-900/60 p-5 backdrop-blur-sm sm:p-6 ${className}`}
+  >
+    <div className="mb-4 flex items-center gap-3">
+      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-amber-400/25 bg-amber-400/10 text-amber-400">
+        <Icon size={18} />
+      </div>
+      <h2 className="text-lg font-bold text-white sm:text-xl">{title}</h2>
+    </div>
+
+    <div className="min-w-0 flex-1">{children}</div>
+  </section>
+);
+
+const DetailList = ({ items, icon: Icon = CheckCircle2 }) => {
+  if (!Array.isArray(items) || items.length === 0) return null;
+
+  return (
+    <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+      {items.map((item, index) => {
+        const primaryText =
+          typeof item === "string"
+            ? item
+            : item?.title || item?.description || item?.name || "";
+
+        const secondaryText =
+          typeof item === "object" && item !== null
+            ? item.description || item.details || ""
+            : "";
+
+        return (
+          <li
+            key={index}
+            className="flex items-start gap-2.5 rounded-xl border border-white/[0.07] bg-zinc-950/65 p-3.5 text-zinc-200"
+          >
+            <Icon size={16} className="mt-1 shrink-0 text-amber-400" />
+            <div className="min-w-0">
+              <p className="text-sm leading-6 text-zinc-100">{primaryText}</p>
+              {secondaryText && secondaryText !== primaryText && (
+                <p className="mt-1 text-xs leading-5 text-zinc-400">
+                  {secondaryText}
+                </p>
+              )}
+            </div>
+          </li>
+        );
+      })}
+    </ul>
+  );
+};
+
 const ProjectDetails = () => {
   const { projectId } = useParams();
 
-  const project = newProjects.find((item) => item.id === projectId);
+  const projectIndex = newProjects.findIndex((item) => item.id === projectId);
+  const project = projectIndex >= 0 ? newProjects[projectIndex] : null;
+
+  const [mediaOrder, setMediaOrder] = useState([]);
+  const [activeMediaIdx, setActiveMediaIdx] = useState(0);
+
+  const initialMedia = useMemo(() => {
+    if (!project) return [];
+    const list = [];
+    const cover = project.images?.cover;
+    const gallery = Array.isArray(project.images?.gallery)
+      ? project.images.gallery
+      : [];
+
+    if (cover?.src) {
+      list.push({
+        src: cover.src,
+        alt: cover.alt || project.title,
+        caption: cover.caption || "",
+      });
+    }
+
+    gallery.forEach((img, idx) => {
+      if (img?.src) {
+        list.push({
+          src: img.src,
+          alt: img.alt || `${project.title} screenshot ${idx + 1}`,
+          caption: img.caption || "",
+        });
+      }
+    });
+
+    return list;
+  }, [project]);
+
+  useEffect(() => {
+    setMediaOrder(initialMedia);
+    setActiveMediaIdx(0);
+  }, [projectId, initialMedia]);
 
   if (!project) {
     return (
-      <main className="flex min-h-screen flex-col items-center justify-center bg-gray-950 px-6 text-center">
+      <main className="flex min-h-screen flex-col items-center justify-center bg-gray-950 px-6 text-center text-white">
         <Layers3 size={48} className="mb-5 text-amber-400" />
 
-        <h1 className="text-3xl font-bold text-white">
-          Project Not Found
-        </h1>
+        <h1 className="text-3xl font-bold text-white">Project Not Found</h1>
 
-        <p className="mt-3 text-gray-400">
-          The project you're looking for doesn't exist.
+        <p className="mt-3 max-w-md text-sm text-gray-400 sm:text-base">
+          The project you&apos;re looking for doesn&apos;t exist or may have
+          been moved.
         </p>
 
         <Link
-          to="/"
-          className="mt-7 rounded-lg bg-amber-400 px-5 py-3 font-semibold text-gray-950 transition hover:bg-amber-300"
+          to="/#projects"
+          className="mt-7 inline-flex items-center gap-2 rounded-xl bg-amber-400 px-5 py-3 text-sm font-semibold text-gray-950 transition hover:bg-amber-300"
         >
-          Back to Portfolio
+          <ArrowLeft size={16} />
+          Back to Projects
         </Link>
       </main>
     );
   }
 
+  const total = newProjects.length;
+  const prevProject =
+    total > 1 ? newProjects[(projectIndex - 1 + total) % total] : null;
+  const nextProject =
+    total > 1 ? newProjects[(projectIndex + 1) % total] : null;
+
   const links = project.links || {};
   const caseStudy = project.caseStudy || {};
   const collaboration = project.collaboration || {};
-  const cover = project.images?.cover;
-  const gallery = project.images?.gallery || [];
+  const contributors = Array.isArray(collaboration.contributors)
+    ? collaboration.contributors
+    : [];
+
+  const displayMedia = mediaOrder.length > 0 ? mediaOrder : initialMedia;
+  const currentLarge = displayMedia[activeMediaIdx] || displayMedia[0] || null;
+
+  // Clicking a thumbnail makes it the large image and moves the previous large image to that slot
+  const handleSelectThumbnail = (clickedIdx) => {
+    if (clickedIdx === activeMediaIdx || !displayMedia[clickedIdx]) return;
+
+    const updated = [...displayMedia];
+    const previousLarge = updated[activeMediaIdx];
+    const clickedItem = updated[clickedIdx];
+
+    updated[activeMediaIdx] = clickedItem;
+    updated[clickedIdx] = previousLarge;
+
+    setMediaOrder(updated);
+    setActiveMediaIdx(activeMediaIdx);
+  };
 
   const externalLinks = [
     { label: "GitHub", url: links.github, icon: Github },
@@ -59,109 +231,121 @@ const ProjectDetails = () => {
     { label: "Open Telegram", url: links.telegram, icon: ExternalLink },
   ].filter((link) => Boolean(link.url));
 
-  const renderList = (items, icon = CheckCircle2) => {
-    const Icon = icon;
-
-    if (!Array.isArray(items) || items.length === 0) return null;
-
-    return (
-      <ul className="mt-5 space-y-4">
-        {items.map((item, index) => {
-          const content =
-            typeof item === "string"
-              ? item
-              : item.title || item.description || item.name || "";
-
-          const description =
-            typeof item === "object"
-              ? item.description || item.details || ""
-              : "";
-
-          return (
-            <li key={index} className="flex gap-3 text-gray-300">
-              <Icon
-                size={18}
-                className="mt-1 shrink-0 text-amber-400"
-              />
-
-              <div>
-                <p className="leading-7">{content}</p>
-
-                {description && description !== content && (
-                  <p className="mt-1 text-sm leading-6 text-gray-500">
-                    {description}
-                  </p>
-                )}
-              </div>
-            </li>
-          );
-        })}
-      </ul>
-    );
-  };
-
-  const Section = ({ title, icon: Icon, children }) => (
-    <section className="border-t border-white/10 py-10">
-      <div className="mb-6 flex items-center gap-3">
-        <Icon size={21} className="text-amber-400" />
-        <h2 className="text-xl font-bold text-white sm:text-2xl">
-          {title}
-        </h2>
-      </div>
-
-      {children}
-    </section>
+  const hasCollaborationMeta = Boolean(
+    collaboration.type ||
+      collaboration.role ||
+      collaboration.teamSize ||
+      contributors.length > 0
   );
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-gray-950 text-white">
-      {/* Background decoration */}
+    <main className="relative min-h-screen overflow-x-clip bg-gray-950 text-white">
+      {/* Subtle ambient lighting */}
       <div className="pointer-events-none fixed inset-0 overflow-hidden">
-        <div className="absolute -left-40 top-20 h-96 w-96 rounded-full bg-blue-500/10 blur-[130px]" />
+        <div className="absolute -left-40 top-20 h-96 w-96 rounded-full bg-sky-500/10 blur-[130px]" />
         <div className="absolute -right-40 top-96 h-96 w-96 rounded-full bg-amber-500/10 blur-[130px]" />
       </div>
 
-      <div className="relative z-10 mx-auto max-w-6xl px-5 pb-20 pt-28 sm:px-8">
-        {/* Back navigation */}
+      <div className="relative z-10 mx-auto max-w-6xl px-4 pb-20 pt-24 sm:px-6 lg:px-8 lg:pt-28">
+        {/* Top Back Navigation */}
         <Link
           to="/#projects"
-          className="mb-10 inline-flex items-center gap-2 text-sm text-gray-400 transition-colors hover:text-amber-400"
+          className="mb-8 inline-flex items-center gap-2 text-sm font-medium text-gray-400 transition-colors hover:text-amber-400"
         >
           <ArrowLeft size={17} />
           Back to Projects
         </Link>
 
-        {/* Project heading */}
+        {/* Top Large Image Stage with Small Bottom Thumbnails Inside Cover Frame */}
+        {currentLarge && (
+          <figure className="mb-10 overflow-hidden rounded-2xl border border-white/10 bg-zinc-900/75 shadow-2xl shadow-black/45 sm:rounded-3xl">
+            <div className="relative aspect-[16/9] max-h-[540px] w-full overflow-hidden bg-zinc-950">
+              <img
+                src={currentLarge.src}
+                alt={currentLarge.alt || project.title}
+                className="h-full w-full object-cover object-top transition-all duration-300"
+              />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-zinc-950/85 via-transparent to-transparent" />
+            </div>
+
+            {/* Bottom bar inside cover frame: caption + small clickable thumbnails */}
+            <div className="flex flex-col gap-3 border-t border-white/10 bg-zinc-950/85 px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+              <p className="min-w-0 truncate text-xs text-gray-300 sm:text-sm">
+                {currentLarge.caption || currentLarge.alt || project.title}
+              </p>
+
+              {displayMedia.length > 1 && (
+                <div
+                  role="group"
+                  aria-label="Project image thumbnails"
+                  className="flex shrink-0 flex-wrap items-center gap-2"
+                >
+                  {displayMedia.map((item, idx) => {
+                    const isSelected = idx === activeMediaIdx;
+                    return (
+                      <button
+                        key={`${item.src}-${idx}`}
+                        type="button"
+                        onClick={() => handleSelectThumbnail(idx)}
+                        aria-label={`Show image ${idx + 1}: ${item.alt || project.title}`}
+                        aria-pressed={isSelected}
+                        className={`h-10 w-14 overflow-hidden rounded-lg border transition-all sm:h-11 sm:w-16 ${
+                          isSelected
+                            ? "border-amber-400 ring-2 ring-amber-400/40"
+                            : "border-white/15 opacity-70 hover:border-amber-400/50 hover:opacity-100"
+                        }`}
+                      >
+                        <img
+                          src={item.src}
+                          alt={item.alt || `${project.title} preview ${idx + 1}`}
+                          className="h-full w-full object-cover object-top"
+                          loading="lazy"
+                        />
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          </figure>
+        )}
+
+        {/* Project Header & External Links */}
         <header className="mb-10">
-          <div className="mb-5 flex flex-wrap items-center gap-3">
-            <span className="rounded-full border border-amber-400/30 bg-amber-400/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-amber-400">
-              {project.category}
+          <div className="mb-4 flex flex-wrap items-center gap-2.5">
+            <span className="rounded-full border border-amber-400/30 bg-amber-400/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-amber-400">
+              Project {String(projectIndex + 1).padStart(2, "0")}
             </span>
 
+            {project.category && (
+              <span className="rounded-full border border-white/10 bg-white/5 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-zinc-200">
+                {project.category}
+              </span>
+            )}
+
             {project.status && (
-              <span className="text-xs capitalize text-gray-400">
-                {project.status.replaceAll("-", " ")}
+              <span className="rounded-full border border-sky-400/25 bg-sky-400/10 px-3 py-1 text-xs font-medium capitalize text-sky-300">
+                {String(project.status).replaceAll("-", " ")}
               </span>
             )}
 
             {project.year && (
-              <span className="text-xs text-gray-500">
+              <span className="text-xs font-medium text-gray-400">
                 {project.year}
               </span>
             )}
           </div>
 
-          <h1 className="max-w-4xl text-3xl font-bold leading-tight sm:text-4xl lg:text-6xl">
+          <h1 className="max-w-4xl text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
             {project.title}
           </h1>
 
-          <p className="mt-6 max-w-3xl text-base leading-8 text-gray-400 sm:text-lg">
+          <p className="mt-4 max-w-3xl text-base leading-8 text-gray-300/90 sm:text-lg">
             {project.description || project.shortDescription}
           </p>
 
-          {/* External links */}
           {externalLinks.length > 0 && (
-            <div className="mt-7 flex flex-wrap gap-3">
+            <div className="mt-6 flex flex-wrap gap-3">
               {externalLinks.map((link) => {
                 const Icon = link.icon;
 
@@ -171,10 +355,10 @@ const ProjectDetails = () => {
                     href={link.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-white/5 px-4 py-3 text-sm text-gray-300 transition-all hover:border-amber-400/40 hover:bg-amber-400/10 hover:text-amber-400"
+                    className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-zinc-900/80 px-4 py-2.5 text-sm font-medium text-zinc-200 transition-all hover:border-amber-400/45 hover:bg-amber-400/10 hover:text-amber-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
                   >
-                    <Icon size={16} />
-                    {link.label}
+                    <Icon size={15} className="text-amber-400" />
+                    <span>{link.label}</span>
                     <ArrowUpRight size={14} />
                   </a>
                 );
@@ -183,172 +367,229 @@ const ProjectDetails = () => {
           )}
         </header>
 
-        {/* Cover image */}
-        {cover?.src && (
-          <figure className="mb-12 overflow-hidden rounded-2xl border border-white/10 bg-gray-900">
-            <img
-              src={cover.src}
-              alt={cover.alt || project.title}
-              className="max-h-[600px] w-full object-cover"
-            />
-
-            {cover.caption && (
-              <figcaption className="px-5 py-3 text-sm text-gray-500">
-                {cover.caption}
-              </figcaption>
-            )}
-          </figure>
-        )}
-
-        {/* Technology stack */}
-        {project.techStack?.length > 0 && (
-          <Section title="Technology Stack" icon={Code2}>
-            <div className="flex flex-wrap gap-3">
-              {project.techStack.map((technology) => (
-                <span
-                  key={technology}
-                  className="rounded-lg border border-white/10 bg-gray-900 px-4 py-2 text-sm text-gray-300"
-                >
-                  {technology}
-                </span>
-              ))}
-            </div>
-          </Section>
-        )}
-
-        {/* Case study */}
-        {caseStudy.problem && (
-          <Section title="The Problem" icon={Target}>
-            <p className="max-w-4xl leading-8 text-gray-400">
-              {caseStudy.problem}
-            </p>
-          </Section>
-        )}
-
-        {caseStudy.solution && (
-          <Section title="The Solution" icon={Lightbulb}>
-            <p className="max-w-4xl leading-8 text-gray-400">
-              {caseStudy.solution}
-            </p>
-          </Section>
-        )}
-
-        {caseStudy.architecture?.length > 0 && (
-          <Section title="System Architecture" icon={Layers3}>
-            {renderList(caseStudy.architecture)}
-          </Section>
-        )}
-
-        {caseStudy.features?.length > 0 && (
-          <Section title="Key Features" icon={CheckCircle2}>
-            {renderList(caseStudy.features)}
-          </Section>
-        )}
-
-        {caseStudy.challenges?.length > 0 && (
-          <Section title="Challenges" icon={Target}>
-            {renderList(caseStudy.challenges)}
-          </Section>
-        )}
-
-        {caseStudy.contributions?.length > 0 && (
-          <Section title="My Contributions" icon={Code2}>
-            {renderList(caseStudy.contributions)}
-          </Section>
-        )}
-
-        {caseStudy.learnings?.length > 0 && (
-          <Section title="What I Learned" icon={BookOpen}>
-            {renderList(caseStudy.learnings)}
-          </Section>
-        )}
-
-        {/* Collaboration details */}
-        {Object.values(collaboration).some(Boolean) && (
-          <Section title="Collaboration" icon={Users}>
-            <div className="grid gap-4 sm:grid-cols-2">
-              {collaboration.type && (
-                <div className="rounded-xl border border-white/10 bg-gray-900/60 p-5">
-                  <p className="text-xs uppercase tracking-wider text-gray-500">
-                    Project Type
+        {/* Side-by-Side Overview & Tech Stack Row */}
+        <div className="mb-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
+          {(caseStudy.problem || caseStudy.solution) && (
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:col-span-8">
+              {caseStudy.problem && (
+                <Section title="The Problem" icon={Target}>
+                  <p className="text-sm leading-7 text-gray-300">
+                    {caseStudy.problem}
                   </p>
-                  <p className="mt-2 text-gray-200">
-                    {collaboration.type}
-                  </p>
-                </div>
+                </Section>
               )}
 
-              {collaboration.role && (
-                <div className="rounded-xl border border-white/10 bg-gray-900/60 p-5">
-                  <p className="text-xs uppercase tracking-wider text-gray-500">
-                    My Role
+              {caseStudy.solution && (
+                <Section title="The Solution" icon={Lightbulb}>
+                  <p className="text-sm leading-7 text-gray-300">
+                    {caseStudy.solution}
                   </p>
-                  <p className="mt-2 text-gray-200">
-                    {collaboration.role}
-                  </p>
-                </div>
-              )}
-
-              {collaboration.teamSize && (
-                <div className="rounded-xl border border-white/10 bg-gray-900/60 p-5">
-                  <p className="text-xs uppercase tracking-wider text-gray-500">
-                    Team Size
-                  </p>
-                  <p className="mt-2 text-gray-200">
-                    {collaboration.teamSize}
-                  </p>
-                </div>
+                </Section>
               )}
             </div>
+          )}
 
-            {collaboration.contributors?.length > 0 && (
-              <div className="mt-6">
-                <h3 className="font-semibold text-gray-200">
-                  Contributors
-                </h3>
-                {renderList(collaboration.contributors, Users)}
-              </div>
-            )}
-          </Section>
-        )}
-
-        {/* Gallery */}
-        {gallery.length > 0 && (
-          <Section title="Project Gallery" icon={Layers3}>
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-              {gallery.map((image, index) => (
-                <figure
-                  key={`${image.src}-${index}`}
-                  className="overflow-hidden rounded-xl border border-white/10 bg-gray-900"
-                >
-                  <img
-                    src={image.src}
-                    alt={image.alt || `${project.title} screenshot ${index + 1}`}
-                    loading="lazy"
-                    className="aspect-video w-full object-cover transition-transform duration-500 hover:scale-105"
-                  />
-
-                  {image.caption && (
-                    <figcaption className="px-4 py-3 text-sm text-gray-500">
-                      {image.caption}
-                    </figcaption>
-                  )}
-                </figure>
-              ))}
+          {project.techStack?.length > 0 && (
+            <div
+              className={
+                caseStudy.problem || caseStudy.solution
+                  ? "lg:col-span-4"
+                  : "lg:col-span-12"
+              }
+            >
+              <Section title="Technology Stack" icon={Code2}>
+                <div className="flex flex-wrap gap-2">
+                  {project.techStack.map((technology) => (
+                    <span
+                      key={technology}
+                      className="rounded-lg border border-white/10 bg-zinc-950/80 px-3 py-1.5 text-xs font-medium text-zinc-200"
+                    >
+                      {technology}
+                    </span>
+                  ))}
+                </div>
+              </Section>
             </div>
-          </Section>
-        )}
-
-        {/* Bottom navigation */}
-        <div className="mt-12 border-t border-white/10 pt-10 text-center">
-          <Link
-            to="/#projects"
-            className="inline-flex items-center gap-2 rounded-xl bg-amber-400 px-6 py-3 font-semibold text-gray-950 transition hover:bg-amber-300"
-          >
-            <ArrowLeft size={17} />
-            Explore More Projects
-          </Link>
+          )}
         </div>
+
+        {/* Side-by-Side Case Study Sections Grid */}
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+          {caseStudy.architecture?.length > 0 && (
+            <Section title="System Architecture" icon={Layers3}>
+              <DetailList items={caseStudy.architecture} icon={Layers3} />
+            </Section>
+          )}
+
+          {caseStudy.features?.length > 0 && (
+            <Section title="Key Features" icon={CheckCircle2}>
+              <DetailList items={caseStudy.features} icon={CheckCircle2} />
+            </Section>
+          )}
+
+          {caseStudy.challenges?.length > 0 && (
+            <Section title="Challenges" icon={Target}>
+              <DetailList items={caseStudy.challenges} icon={Target} />
+            </Section>
+          )}
+
+          {caseStudy.contributions?.length > 0 && (
+            <Section title="My Contributions" icon={Code2}>
+              <DetailList items={caseStudy.contributions} icon={Code2} />
+            </Section>
+          )}
+
+          {caseStudy.learnings?.length > 0 && (
+            <Section
+              title="What I Learned"
+              icon={BookOpen}
+              className={
+                !hasCollaborationMeta ? "md:col-span-2" : ""
+              }
+            >
+              <DetailList items={caseStudy.learnings} icon={BookOpen} />
+            </Section>
+          )}
+
+          {hasCollaborationMeta && (
+            <Section title="Collaboration" icon={Users}>
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                {collaboration.type && (
+                  <div className="rounded-xl border border-white/[0.07] bg-zinc-950/65 p-3.5">
+                    <p className="text-[11px] font-semibold uppercase tracking-wider text-gray-400">
+                      Project Type
+                    </p>
+                    <p className="mt-1 text-sm font-medium text-zinc-100">
+                      {collaboration.type}
+                    </p>
+                  </div>
+                )}
+
+                {collaboration.role && (
+                  <div className="rounded-xl border border-white/[0.07] bg-zinc-950/65 p-3.5">
+                    <p className="text-[11px] font-semibold uppercase tracking-wider text-gray-400">
+                      My Role
+                    </p>
+                    <p className="mt-1 text-sm font-medium text-zinc-100">
+                      {collaboration.role}
+                    </p>
+                  </div>
+                )}
+
+                {collaboration.teamSize && (
+                  <div className="rounded-xl border border-white/[0.07] bg-zinc-950/65 p-3.5">
+                    <p className="text-[11px] font-semibold uppercase tracking-wider text-gray-400">
+                      Team Size
+                    </p>
+                    <p className="mt-1 text-sm font-medium text-zinc-100">
+                      {collaboration.teamSize}
+                    </p>
+                  </div>
+                )}
+              </div>
+
+              {contributors.length > 0 && (
+                <div className="mt-5 border-t border-white/10 pt-4">
+                  <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-gray-400">
+                    Contributors on GitHub
+                  </h3>
+
+                  <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                    {contributors.map((contributor, idx) => {
+                      const githubUrl = resolveContributorGithub(contributor);
+                      const label = formatContributorLabel(contributor);
+
+                      return (
+                        <li key={idx}>
+                          {githubUrl ? (
+                            <a
+                              href={githubUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="flex items-center justify-between rounded-xl border border-white/10 bg-zinc-950/75 px-3.5 py-2.5 text-sm font-medium text-zinc-200 transition-all hover:border-amber-400/45 hover:bg-amber-400/10 hover:text-amber-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                            >
+                              <span className="inline-flex items-center gap-2 truncate">
+                                <Github
+                                  size={15}
+                                  className="shrink-0 text-amber-400"
+                                />
+                                <span className="truncate">{label}</span>
+                              </span>
+                              <ArrowUpRight
+                                size={14}
+                                className="shrink-0 text-gray-400"
+                              />
+                            </a>
+                          ) : (
+                            <div className="flex items-center gap-2 rounded-xl border border-white/[0.07] bg-zinc-950/50 px-3.5 py-2.5 text-sm text-zinc-300">
+                              <Users
+                                size={15}
+                                className="shrink-0 text-gray-400"
+                              />
+                              <span className="truncate">{label}</span>
+                            </div>
+                          )}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              )}
+            </Section>
+          )}
+        </div>
+
+        {/* Bottom Prev / Next & Back to Projects Navigation */}
+        <nav
+          aria-label="Project navigation"
+          className="mt-12 border-t border-white/10 pt-8"
+        >
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {prevProject ? (
+              <Link
+                to={`/projects/${prevProject.id}`}
+                className="group flex flex-col justify-between rounded-2xl border border-white/10 bg-zinc-900/60 p-5 transition-all hover:border-amber-400/40 hover:bg-zinc-900"
+              >
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-gray-400 group-hover:text-amber-400">
+                  <ArrowLeft size={14} />
+                  Previous Project
+                </span>
+                <span className="mt-2 text-base font-bold text-white group-hover:text-amber-400">
+                  {prevProject.title}
+                </span>
+              </Link>
+            ) : (
+              <div />
+            )}
+
+            {nextProject ? (
+              <Link
+                to={`/projects/${nextProject.id}`}
+                className="group flex flex-col justify-between rounded-2xl border border-white/10 bg-zinc-900/60 p-5 text-right transition-all hover:border-amber-400/40 hover:bg-zinc-900"
+              >
+                <span className="inline-flex items-center justify-end gap-1.5 text-xs font-semibold uppercase tracking-wider text-gray-400 group-hover:text-amber-400">
+                  Next Project
+                  <ArrowRight size={14} />
+                </span>
+                <span className="mt-2 text-base font-bold text-white group-hover:text-amber-400">
+                  {nextProject.title}
+                </span>
+              </Link>
+            ) : (
+              <div />
+            )}
+          </div>
+
+          <div className="mt-8 text-center">
+            <Link
+              to="/#projects"
+              className="inline-flex items-center gap-2 rounded-xl bg-amber-400 px-6 py-3 text-sm font-semibold text-gray-950 transition hover:bg-amber-300"
+            >
+              <ArrowLeft size={17} />
+              Explore More Projects
+            </Link>
+          </div>
+        </nav>
       </div>
     </main>
   );

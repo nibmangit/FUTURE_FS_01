@@ -1,40 +1,39 @@
-
 import { useCallback, useEffect, useState } from "react";
 
 const useProjectNavigation = (projects = []) => {
   const totalProjects = projects.length;
+  const stepAngle = totalProjects > 0 ? 360 / totalProjects : 0;
 
   const [activeIndex, setActiveIndex] = useState(0);
   const [direction, setDirection] = useState(1);
+  const [rotationY, setRotationY] = useState(0);
 
-  // Keep the active index valid if the project list changes.
+  // Keep activeIndex valid if the project list changes.
   useEffect(() => {
     setActiveIndex((current) =>
       totalProjects > 0 ? current % totalProjects : 0
     );
   }, [totalProjects]);
 
-  // Move to the next project, wrapping around at the end.
+  // Forward: 01 -> 02 -> ... -> 11 -> 01 (rotates continuously in -Y)
   const next = useCallback(() => {
     if (totalProjects <= 1) return;
 
-    setActiveIndex((current) => (current + 1) % totalProjects);
     setDirection(1);
-  }, [totalProjects]);
+    setRotationY((prev) => prev - stepAngle);
+    setActiveIndex((current) => (current + 1) % totalProjects);
+  }, [totalProjects, stepAngle]);
 
-  // Move to the previous project, wrapping around at the beginning.
+  // Backward: 01 -> 11 -> ... -> 02 -> 01 (rotates continuously in +Y)
   const previous = useCallback(() => {
     if (totalProjects <= 1) return;
 
-    setActiveIndex(
-      (current) => (current - 1 + totalProjects) % totalProjects
-    );
-
     setDirection(-1);
-  }, [totalProjects]);
+    setRotationY((prev) => prev + stepAngle);
+    setActiveIndex((current) => (current - 1 + totalProjects) % totalProjects);
+  }, [totalProjects, stepAngle]);
 
-  // Navigate directly to a selected project.
-  // Direction follows the shortest path through the sequence.
+  // Direct jump via shortest circular path around the N faces.
   const goTo = useCallback(
     (targetIndex) => {
       if (
@@ -46,25 +45,30 @@ const useProjectNavigation = (projects = []) => {
         return;
       }
 
-      const forwardDistance =
+      const forwardSteps =
         (targetIndex - activeIndex + totalProjects) % totalProjects;
-
-      const backwardDistance =
+      const backwardSteps =
         (activeIndex - targetIndex + totalProjects) % totalProjects;
 
-      setDirection(
-        forwardDistance <= backwardDistance ? 1 : -1
-      );
+      if (forwardSteps <= backwardSteps) {
+        setDirection(1);
+        setRotationY((prev) => prev - forwardSteps * stepAngle);
+      } else {
+        setDirection(-1);
+        setRotationY((prev) => prev + backwardSteps * stepAngle);
+      }
 
       setActiveIndex(targetIndex);
     },
-    [activeIndex, totalProjects]
+    [activeIndex, totalProjects, stepAngle]
   );
 
   return {
     activeIndex,
     activeProject: projects[activeIndex] || null,
     direction,
+    rotationY,
+    stepAngle,
     totalProjects,
     next,
     previous,

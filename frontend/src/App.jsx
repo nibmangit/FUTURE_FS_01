@@ -149,12 +149,16 @@ const PortfolioHome = () => {
 
 const AppRoutes = () => {
   return (
-    <Routes>
-      <Route path="/" element={<PortfolioHome />} />
-      <Route path="/projects/:projectId" element={<ProjectDetails />} />
-    </Routes>
+    <>
+      <CustomCursor />
+      <Routes>
+        <Route path="/" element={<PortfolioHome />} />
+        <Route path="/projects/:projectId" element={<ProjectDetails />} />
+      </Routes>
+    </>
   );
 };
+
 
 function App() {
   return (

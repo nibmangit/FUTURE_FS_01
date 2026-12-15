@@ -76,7 +76,7 @@ const resolveContributorGithub = (contributor) => {
 
 const Section = ({ title, icon: Icon, className = "", children }) => (
   <section
-    className={`flex h-full flex-col rounded-2xl border border-white/10 bg-zinc-900/60 p-5 backdrop-blur-sm sm:p-6 ${className}`}
+    className={`flex flex-col rounded-2xl border border-white/10 bg-zinc-900/60 p-5 backdrop-blur-sm sm:p-6 ${className}`}
   >
     <div className="mb-4 flex items-center gap-3">
       <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-amber-400/25 bg-amber-400/10 text-amber-400">
@@ -85,15 +85,21 @@ const Section = ({ title, icon: Icon, className = "", children }) => (
       <h2 className="text-lg font-bold text-white sm:text-xl">{title}</h2>
     </div>
 
-    <div className="min-w-0 flex-1">{children}</div>
+    <div className="min-w-0">{children}</div>
   </section>
 );
 
 const DetailList = ({ items, icon: Icon = CheckCircle2 }) => {
   if (!Array.isArray(items) || items.length === 0) return null;
 
+  const isSingleItem = items.length === 1;
+
   return (
-    <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+    <ul
+      className={`grid grid-cols-1 gap-3 ${
+        isSingleItem ? "sm:grid-cols-1" : "sm:grid-cols-2"
+      }`}
+    >
       {items.map((item, index) => {
         const primaryText =
           typeof item === "string"
@@ -125,6 +131,7 @@ const DetailList = ({ items, icon: Icon = CheckCircle2 }) => {
     </ul>
   );
 };
+
 
 const ProjectDetails = () => {
   const { projectId } = useParams();
@@ -355,11 +362,11 @@ const ProjectDetails = () => {
                     href={link.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-zinc-900/80 px-4 py-2.5 text-sm font-medium text-zinc-200 transition-all hover:border-amber-400/45 hover:bg-amber-400/10 hover:text-amber-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                    className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-zinc-900 px-4 py-2.5 text-sm font-medium text-zinc-100 transition-all hover:border-amber-400/50 hover:bg-amber-400/10 hover:text-amber-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
                   >
-                    <Icon size={15} className="text-amber-400" />
+                    <Icon size={16} className="text-amber-400" />
                     <span>{link.label}</span>
-                    <ArrowUpRight size={14} />
+                    <ArrowUpRight size={15} />
                   </a>
                 );
               })}

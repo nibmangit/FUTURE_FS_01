@@ -1,112 +1,58 @@
 import { useNavigate } from "react-router-dom";
-import { ArrowDown } from "lucide-react";
 
 import { newProjects } from "../data/projects";
-import useProjectNavigation from "../hooks/useProjectNavigation";
-import useProjectInteractions from "../hooks/useProjectInteractions";
-
-import ProjectShowcase from "../components/projects/ProjectShowcase";
-import ProjectControls from "../components/projects/ProjectControls";
+import { useProjectCube } from "../hooks/useProjectCube";
+import ProjectCubeShowcase from "../components/projects/ProjectCubeShowcase";
 
 const Projects = () => {
   const navigate = useNavigate();
-
   const {
+    total,
     activeIndex,
     activeProject,
     rotationY,
-    stepAngle,
-    totalProjects,
-    next,
-    previous,
+    cubeFaces,
+    goNext,
+    goPrev,
     goTo,
-  } = useProjectNavigation(newProjects);
+  } = useProjectCube(newProjects);
 
-  const {
-    containerRef,
-    onTouchStart,
-    onTouchEnd,
-    onWheel,
-  } = useProjectInteractions({
-    next,
-    previous,
-    enabled: true,
-  });
-
-  const openProject = (project) => {
+  const handleOpenProject = (project) => {
+    if (!project?.id) return;
     navigate(`/projects/${project.id}`);
   };
 
+  if (total === 0) return null;
+
   return (
-    <section
-      id="projects"
-      ref={containerRef}
-      onTouchStart={onTouchStart}
-      onTouchEnd={onTouchEnd}
-      onWheel={onWheel}
-      className="relative mx-auto w-full max-w-7xl overflow-x-clip px-4 py-12 sm:px-6 lg:py-16"
-    >
-      {/* Section Heading */}
-      <div className="mb-8 text-center sm:mb-10 lg:mb-12">
-        <span className="mb-2 inline-block text-xs font-semibold uppercase tracking-[0.3em] text-amber-400 sm:mb-3 sm:text-sm">
-          My Work
+    <div className="mx-auto w-full max-w-6xl px-2 sm:px-4 lg:px-6">
+      <div className="mb-7 text-center sm:mb-10">
+        <span className="inline-block rounded-full border border-amber-400/30 bg-zinc-900 px-3.5 py-1 text-xs font-semibold uppercase tracking-widest text-amber-400">
+          Selected Work
         </span>
 
-        <h2 className="text-3xl font-bold text-white sm:text-4xl lg:text-5xl">
-          Featured <span className="text-amber-400">Projects</span>
+        <h2 className="mt-3 text-2xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
+          Interactive <span className="text-amber-400">3D Cube</span> Projects
         </h2>
 
-        <p className="mx-auto mt-3 max-w-2xl text-sm leading-6 text-gray-400 sm:mt-4 sm:text-base sm:leading-7">
-          Explore an interactive 3D cube of software projects across web
-          development, full-stack systems, and practical digital tools.
+        <p className="mx-auto mt-2.5 max-w-2xl text-xs leading-6 text-gray-400 sm:mt-3 sm:text-base">
+          Rotate through projects with controls, arrow keys, swipe, or drag, and
+          select the active face to read the full case study.
         </p>
       </div>
 
-      {/* 3D Cube Showcase & Navigation Controls */}
-      {activeProject ? (
-        <>
-          <ProjectShowcase
-            projects={newProjects}
-            activeIndex={activeIndex}
-            rotationY={rotationY}
-            stepAngle={stepAngle}
-            onOpen={openProject}
-            onGoTo={goTo}
-          />
-
-          <ProjectControls
-            activeIndex={activeIndex}
-            totalProjects={totalProjects}
-            onPrevious={previous}
-            onNext={next}
-            onGoTo={goTo}
-          />
-        </>
-      ) : (
-        <div className="rounded-2xl border border-white/10 bg-gray-900/50 p-12 text-center">
-          <p className="text-gray-400">No projects available yet.</p>
-        </div>
-      )}
-
-      {/* Navigation Hint */}
-      <div className="mt-6 text-center text-xs text-gray-500 sm:mt-8">
-        Use ← → keys, swipe, horizontal scroll, or controls to rotate the cube
-      </div>
-
-      {/* Continue Scroll Link */}
-      <div className="mt-6 flex justify-center sm:mt-8">
-        <a
-          href="#resume"
-          className="group inline-flex items-center gap-2 text-xs text-gray-400 transition-colors hover:text-amber-400 sm:text-sm"
-        >
-          Continue exploring
-          <ArrowDown
-            size={15}
-            className="transition-transform duration-300 group-hover:translate-y-1"
-          />
-        </a>
-      </div>
-    </section>
+      <ProjectCubeShowcase
+        projects={newProjects}
+        activeIndex={activeIndex}
+        activeProject={activeProject}
+        rotationY={rotationY}
+        cubeFaces={cubeFaces}
+        onOpen={handleOpenProject}
+        onGoTo={goTo}
+        onNext={goNext}
+        onPrev={goPrev}
+      />
+    </div>
   );
 };
 

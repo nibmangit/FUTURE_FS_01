@@ -1,7 +1,7 @@
 
 import { ArrowUpRight, Github } from "lucide-react";
 
-const CubeFace = ({ project, position, onExplore }) => {
+const CubeFace = ({ project, position, depth, onExplore }) => {
   if (!project) return null;
 
   const {
@@ -21,7 +21,7 @@ const CubeFace = ({ project, position, onExplore }) => {
       style={{
         backfaceVisibility: "hidden",
         WebkitBackfaceVisibility: "hidden",
-        transform: `rotateY(${position * 90}deg) translateZ(0px)`,
+        transform: `rotateY(${position * 90}deg) translateZ(${depth})`,
       }}
     >
       {/* Project cover */}

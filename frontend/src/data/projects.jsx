@@ -63,11 +63,10 @@ export const PROJECTS = [
 
 ];
 
-export const newProjects =[
+export const newProjects = [
   {
     id: "baby-teach",
     title: "Baby Teach — Alphabet Learning Website",
-
     classification: "foundation",
     category: "Educational Website",
     status: "completed",
@@ -80,14 +79,14 @@ export const newProjects =[
     description:
       "Baby Teach is a beginner-level educational web project designed to introduce young children to the English alphabet. Children can select letters from A to Z, view associated illustrations, read descriptions explaining each letter, and listen to the selected letter through audio controls.",
 
-    techStack: [
-      "HTML5",
-      "CSS3",
-      "JavaScript"
-    ],
+    techStack: ["HTML5", "CSS3", "JavaScript"],
 
     images: {
-      cover: "/projectScreenshots/baby-teach/cover.png",
+      cover: {
+        src: "/projectScreenshots/baby-teach/cover.png",
+        alt: "Baby Teach — Alphabet Learning Website cover image",
+        caption: "Project Overview"
+      },
       gallery: [
         {
           src: "/projectScreenshots/baby-teach/learning-interface.png",
@@ -125,8 +124,9 @@ export const newProjects =[
       solution:
         "Created an interactive educational website where children can select alphabet letters, explore related illustrations, read descriptions, and listen to letter pronunciation.",
 
-      architecture:
-        "A lightweight frontend application built with HTML, CSS, and JavaScript.",
+      architecture: [
+        "A lightweight frontend application built with HTML, CSS, and JavaScript."
+      ],
 
       features: [
         "Interactive A–Z alphabet buttons",
@@ -153,15 +153,14 @@ export const newProjects =[
       ]
     }
   },
-  
+
   {
     id: "react-todo-app",
     title: "Simple React TODO App",
-
     classification: "foundation",
     category: "Productivity Application",
     status: "completed",
-    year: 2025,
+    year: 2024,
     featured: false,
 
     shortDescription:
@@ -179,7 +178,11 @@ export const newProjects =[
     ],
 
     images: {
-      cover: "/projectScreenshots/todo/cover.png",
+      cover: {
+        src: "/projectScreenshots/todo/cover.png",
+        alt: "Simple React TODO App cover image",
+        caption: "Project Overview"
+      },
       gallery: [
         {
           src: "/projectScreenshots/todo/multiple-tasks.png",
@@ -217,8 +220,9 @@ export const newProjects =[
       solution:
         "Developed a lightweight React application that supports task creation and deletion, with browser localStorage for persistent task storage.",
 
-      architecture:
-        "A client-side React application using component-based UI development and browser localStorage for data persistence.",
+      architecture: [
+        "A client-side React application using component-based UI development and browser localStorage for data persistence."
+      ],
 
       features: [
         "Add new tasks",
@@ -249,7 +253,6 @@ export const newProjects =[
   {
     id: "smart-event-hub",
     title: "Smart Event Hub",
-
     classification: "professional",
     category: "Full-Stack Event Management Platform",
     status: "completed",
@@ -273,7 +276,11 @@ export const newProjects =[
     ],
 
     images: {
-      cover: "/projectScreenshots/event-hub/cover.png",
+      cover: {
+        src: "/projectScreenshots/event-hub/cover.png",
+        alt: "Smart Event Hub cover image",
+        caption: "Project Overview"
+      },
       gallery: [
         {
           src: "/projectScreenshots/event-hub/homepage.png",
@@ -322,8 +329,9 @@ export const newProjects =[
       solution:
         "Developed a full-stack event management platform that allows users to publish and manage events, explore community events, maintain profiles, and RSVP to events.",
 
-      architecture:
-        "React frontend communicates with a Django REST Framework backend through REST APIs. JWT handles authentication, while PostgreSQL stores application data.",
+      architecture: [
+        "React frontend communicates with a Django REST Framework backend through REST APIs. JWT handles authentication, while PostgreSQL stores application data."
+      ],
 
       features: [
         "User registration and authentication",
@@ -368,7 +376,7 @@ export const newProjects =[
     classification: "professional",
     category: "Full-Stack Community & Discussion Platform",
     status: "completed",
-    year: 2026,
+    year: 2025,
     featured: true,
 
     shortDescription:
@@ -396,7 +404,11 @@ export const newProjects =[
     ],
 
     images: {
-      cover: "/projectScreenshots/qanda/cover.png",
+      cover: {
+        src: "/projectScreenshots/qanda/cover.png",
+        alt: "Q&A Student Platform cover image",
+        caption: "Project Overview"
+      },
       gallery: [
         {
           src: "/projectScreenshots/qanda/questions.png",
@@ -445,8 +457,9 @@ export const newProjects =[
       solution:
         "Developed a full-stack student community platform combining question-and-answer functionality, real-time discussion rooms, reputation features, and platform announcements.",
 
-      architecture:
-        "React frontend communicates with a Django REST Framework backend through REST APIs. JWT and Google OAuth provide authentication. Django Channels and WebSockets support real-time discussions. Redis supports the real-time communication layer. PostgreSQL is used in production, while SQLite is used during development.",
+      architecture: [
+        "React frontend communicates with a Django REST Framework backend through REST APIs. JWT and Google OAuth provide authentication. Django Channels and WebSockets support real-time discussions. Redis supports the real-time communication layer. PostgreSQL is used in production, while SQLite is used during development."
+      ],
 
       features: [
         "User registration and login",
@@ -529,7 +542,11 @@ export const newProjects =[
     ],
 
     images: {
-      cover: "/projectScreenshots/minitech/cover.png",
+      cover: {
+        src: "/projectScreenshots/minitech/cover.png",
+        alt: "Mini Tech E-Commerce Store cover image",
+        caption: "Project Overview"
+      },
       gallery: [
         {
           src: "/projectScreenshots/minitech/products.png",
@@ -560,8 +577,8 @@ export const newProjects =[
     },
 
     collaboration: {
-      type: "individual",
-      role: "Full-Stack Developer",
+      type: null,
+      role: null,
       contributors: []
     },
 
@@ -572,8 +589,9 @@ export const newProjects =[
       solution:
         "Developed a full-stack e-commerce application with product discovery, customer authentication, shopping cart management, checkout, Chapa payments, and order tracking.",
 
-      architecture:
-        "React and Vite power the customer-facing frontend, which communicates with a Django REST Framework backend through REST APIs. JWT handles authentication, PostgreSQL stores application data, Cloudinary supports product media, and Chapa provides payment integration.",
+      architecture: [
+        "React and Vite power the customer-facing frontend, which communicates with a Django REST Framework backend through REST APIs. JWT handles authentication, PostgreSQL stores application data, Cloudinary supports product media, and Chapa provides payment integration."
+      ],
 
       features: [
         "Browse available products",
@@ -644,7 +662,11 @@ export const newProjects =[
     ],
 
     images: {
-      cover: "/projectScreenshots/cyberbeat/cover.png",
+      cover: {
+        src: "/projectScreenshots/cyberbeat/cover.png",
+        alt: "CyberBeat — Spotify-Inspired Music Platform cover image",
+        caption: "Project Overview"
+      },
       gallery: [
         {
           src: "/projectScreenshots/cyberbeat/home.png",
@@ -687,8 +709,9 @@ export const newProjects =[
       solution:
         "Created a Spotify-inspired frontend application with a modern music discovery interface, search experience, interactive playback controls, and playlist interface.",
 
-      architecture:
-        "A frontend application built with React and Vite, styled using Tailwind CSS v4. Firebase and Firestore are included in the project technology stack; backend functionality is not claimed.",
+      architecture: [
+        "A frontend application built with React and Vite, styled using Tailwind CSS v4. Firebase and Firestore are included in the project technology stack; backend functionality is not claimed."
+      ],
 
       features: [
         "Music browsing and discovery",
@@ -721,7 +744,7 @@ export const newProjects =[
       ]
     }
   },
-  
+
   {
     id: "servicehub",
     title: "ServiceHub — Local Services Marketplace",
@@ -751,7 +774,11 @@ export const newProjects =[
     ],
 
     images: {
-      cover: "/projectScreenshots/servicehub/cover.png",
+      cover: {
+        src: "/projectScreenshots/servicehub/cover.png",
+        alt: "ServiceHub — Local Services Marketplace cover image",
+        caption: "Project Overview"
+      },
       gallery: [
         {
           src: "/projectScreenshots/servicehub/homepage.png",
@@ -799,8 +826,9 @@ export const newProjects =[
       solution:
         "Developed a role-based service marketplace with administrator approval workflows, service discovery, customer requests, provider request management, real-time communication, and simulated Fayda verification.",
 
-      architecture:
-        "React and Vite power the frontend, communicating with a Django REST Framework backend through REST APIs. Django Channels and WebSockets support real-time communication, with Redis supporting the real-time layer. The application uses role-based access to separate customer, provider, and administrator workflows.",
+      architecture: [
+        "React and Vite power the frontend, communicating with a Django REST Framework backend through REST APIs. Django Channels and WebSockets support real-time communication, with Redis supporting the real-time layer. The application uses role-based access to separate customer, provider, and administrator workflows."
+      ],
 
       features: [
         "User registration and login",
@@ -850,122 +878,127 @@ export const newProjects =[
   },
 
   {
-  id: "mini-ecommerce-dashboard",
-  title: "Mini E-Commerce Admin Dashboard",
-  classification: "professional",
-  category: "E-Commerce Administration Dashboard",
-  status: "completed",
-  year: 2025,
-  featured: true,
+    id: "mini-ecommerce-dashboard",
+    title: "Mini E-Commerce Admin Dashboard",
+    classification: "professional",
+    category: "E-Commerce Administration Dashboard",
+    status: "completed",
+    year: 2025,
+    featured: true,
 
-  shortDescription:
-    "A desktop-focused administration dashboard for managing e-commerce products, categories, orders, users, and business analytics.",
+    shortDescription:
+      "A desktop-focused administration dashboard for managing e-commerce products, categories, orders, users, and business analytics.",
 
-  description:
-    "Mini E-Commerce Dashboard is an administration interface for an e-commerce platform. It provides authenticated administrators with an overview of store analytics and tools to manage products, categories, customer orders, and registered users. The dashboard supports product CRUD operations, order status management, user management, and searchable, filterable, sortable, and paginated records.",
+    description:
+      "Mini E-Commerce Dashboard is an administration interface for an e-commerce platform. It provides authenticated administrators with an overview of store analytics and tools to manage products, categories, customer orders, and registered users. The dashboard supports product CRUD operations, order status management, user management, and searchable, filterable, sortable, and paginated records.",
 
-  techStack: [
-    "React",
-    "Vite",
-    "JavaScript",
-    "Tailwind CSS",
-    "React Router",
-    "Context API",
-    "Axios",
-    "Python",
-    "Django",
-    "Django REST Framework",
-    "JWT Authentication",
-    "PostgreSQL",
-    "Cloudinary"
-  ],
-
-  images: {
-    cover: "/projectScreenshots/mini-dashboard/cover.png",
-    gallery: [
-      {
-        src: "/projectScreenshots/mini-dashboard/products.png",
-        alt: "Admin dashboard product management interface",
-        caption: "Product Management"
-      },
-      {
-        src: "/projectScreenshots/mini-dashboard/orders.png",
-        alt: "Admin dashboard order management interface",
-        caption: "Order Management"
-      },
-      {
-        src: "/projectScreenshots/mini-dashboard/users.png",
-        alt: "Admin dashboard registered user management interface",
-        caption: "User Management"
-      }
-    ]
-  },
-
-  links: {
-    github: null,
-    demo: null
-  },
-
-  collaboration: {
-    type: "individual",
-    role: "Frontend Developer",
-    contributors: []
-  },
-
-  caseStudy: {
-    problem:
-      "E-commerce administrators need a centralized interface to monitor store activity and manage products, orders, categories, and customers efficiently.",
-
-    solution:
-      "Developed a desktop-focused administration dashboard featuring analytics, product and category management, order tracking, user management, and advanced record navigation tools.",
-
-    architecture:
-      "A React-based administration interface designed to communicate with e-commerce backend APIs. The project uses a desktop-oriented dashboard layout with authenticated administrative access.",
-
-    features: [
-      "Admin login and authentication",
-      "Dashboard analytics and statistics",
-      "View all products",
-      "Create products",
-      "Edit products",
-      "Delete products",
-      "Product category management",
-      "View customer orders",
-      "Update order status",
-      "View registered users",
-      "Manage or deactivate users",
-      "Search records",
-      "Filter records",
-      "Sort records",
-      "Paginate records"
+    techStack: [
+      "React",
+      "Vite",
+      "JavaScript",
+      "Tailwind CSS",
+      "React Router",
+      "Context API",
+      "Axios",
+      "Python",
+      "Django",
+      "Django REST Framework",
+      "JWT Authentication",
+      "PostgreSQL",
+      "Cloudinary"
     ],
 
-    challenges: [],
+    images: {
+      cover: {
+        src: "/projectScreenshots/mini-dashboard/cover.png",
+        alt: "Mini E-Commerce Admin Dashboard cover image",
+        caption: "Project Overview"
+      },
+      gallery: [
+        {
+          src: "/projectScreenshots/mini-dashboard/products.png",
+          alt: "Admin dashboard product management interface",
+          caption: "Product Management"
+        },
+        {
+          src: "/projectScreenshots/mini-dashboard/orders.png",
+          alt: "Admin dashboard order management interface",
+          caption: "Order Management"
+        },
+        {
+          src: "/projectScreenshots/mini-dashboard/users.png",
+          alt: "Admin dashboard registered user management interface",
+          caption: "User Management"
+        }
+      ]
+    },
 
-    contributions: [
-      "Designed and developed the administration interface",
-      "Implemented admin authentication",
-      "Built dashboard analytics and statistics views",
-      "Developed product CRUD interfaces",
-      "Implemented product category management",
-      "Built order management functionality",
-      "Developed customer user management interfaces",
-      "Implemented search, filtering, sorting, and pagination"
-    ],
+    links: {
+      github: null,
+      demo: null
+    },
 
-    learnings: [
-      "Admin dashboard architecture",
-      "React application development",
-      "CRUD interface design",
-      "Data table management",
-      "Analytics dashboard interfaces",
-      "Authentication and authorization",
-      "Search, filtering, sorting, and pagination",
-      "Desktop-focused interface design"
-    ]
-  }
+    collaboration: {
+      type: null,
+      role: "Full-Stack Developer",
+      contributors: []
+    },
+
+    caseStudy: {
+      problem:
+        "E-commerce administrators need a centralized interface to monitor store activity and manage products, orders, categories, and customers efficiently.",
+
+      solution:
+        "Developed a desktop-focused administration dashboard featuring analytics, product and category management, order tracking, user management, and advanced record navigation tools.",
+
+      architecture: [
+        "A React-based administration interface designed to communicate with e-commerce backend APIs. The project uses a desktop-oriented dashboard layout with authenticated administrative access."
+      ],
+
+      features: [
+        "Admin login and authentication",
+        "Dashboard analytics and statistics",
+        "View all products",
+        "Create products",
+        "Edit products",
+        "Delete products",
+        "Product category management",
+        "View customer orders",
+        "Update order status",
+        "View registered users",
+        "Manage or deactivate users",
+        "Search records",
+        "Filter records",
+        "Sort records",
+        "Paginate records"
+      ],
+
+      challenges: [],
+
+      contributions: [
+        "Designed and developed the administration interface",
+        "Implemented admin authentication",
+        "Built dashboard analytics and statistics views",
+        "Developed product CRUD interfaces",
+        "Implemented product category management",
+        "Built order management functionality",
+        "Developed customer user management interfaces",
+        "Implemented search, filtering, sorting, and pagination"
+      ],
+
+      learnings: [
+        "Admin dashboard architecture",
+        "React application development",
+        "CRUD interface design",
+        "Data table management",
+        "Analytics dashboard interfaces",
+        "Authentication and authorization",
+        "Search, filtering, sorting, and pagination",
+        "Desktop-focused interface design"
+      ]
+    }
   },
-  
+
   {
     id: "university-clearance-system",
     title: "University Clearance Management System",
@@ -994,7 +1027,11 @@ export const newProjects =[
     ],
 
     images: {
-      cover: "/projectScreenshots/university-clearance/cover.png",
+      cover: {
+        src: "/projectScreenshots/university-clearance/cover.png",
+        alt: "University Clearance Management System cover image",
+        caption: "Project Overview"
+      },
       gallery: [
         {
           src: "/projectScreenshots/university-clearance/student-dashboard.png",
@@ -1049,8 +1086,9 @@ export const newProjects =[
       solution:
         "Developed a centralized, role-based clearance management system that coordinates student information, office-level reviews, registrar approval, clearance document generation, unique-code-based verification, notifications, and administrative auditing.",
 
-      architecture:
-        "A React frontend communicates with a Django REST Framework backend through REST APIs. PostgreSQL stores application data, while JWT authentication with session handling manages authenticated access. Role-based permissions separate student, office officer, registrar, and administrator workflows. The backend is organized into accounts, clearance, and notifications applications, with audit logging handled through the notifications application. Student information uses simulated data based on the university's existing SIMS rather than a live SIMS integration.",
+      architecture: [
+        "A React frontend communicates with a Django REST Framework backend through REST APIs. PostgreSQL stores application data, while JWT authentication with session handling manages authenticated access. Role-based permissions separate student, office officer, registrar, and administrator workflows. The backend is organized into accounts, clearance, and notifications applications, with audit logging handled through the notifications application. Student information uses simulated data based on the university's existing SIMS rather than a live SIMS integration."
+      ],
 
       features: [
         "Role-based access control",
@@ -1211,15 +1249,16 @@ export const newProjects =[
         "Support functionality"
       ],
 
-      challenges:
-        "Organizing frontend state across multiple application contexts and implementing real-time gameplay interactions while backend development and frontend integration are ongoing.",
+      challenges: [
+        "Organizing frontend state across multiple application contexts and implementing real-time gameplay interactions while backend development and frontend integration are ongoing."
+      ],
 
       contributions: [
         "Developed the mobile-first frontend using React and Tailwind CSS",
         "Structured application state using dedicated React contexts",
         "Worked on authentication, wallet, UI, and game contexts",
         "Implemented Bingo ticket selection and gameplay interfaces",
-        "Integrated real-time gameplay functionality using Socket.IO",
+        "Worked on Socket.IO real-time gameplay integration while backend development and integration remain in progress",
         "Collaborated with the backend developer during ongoing integration"
       ],
 
@@ -1247,7 +1286,7 @@ export const newProjects =[
       "A centralized administration dashboard for monitoring a Bingo gaming platform, managing financial requests, and controlling promotional campaigns.",
 
     description:
-      "A collaborative admin dashboard designed to provide platform administrators with an overview of gaming activity, financial operations, and promotional campaigns. It includes platform statistics, deposit and withdrawal request management, transaction history, and promotion controls. The dashboard is currently under development, with backend integration planned.",
+      "A collaborative admin dashboard designed to provide platform administrators with an overview of gaming activity, financial operations, and promotional campaigns. It includes platform statistics, deposit and withdrawal request management, transaction history, and promotion controls. The dashboard is currently under development, with backend integration planned. Figures shown in the dashboard interface are illustrative sample data, not live platform statistics.",
 
     techStack: [
       "React",
@@ -1325,8 +1364,9 @@ export const newProjects =[
         "Monitor promotion statistics"
       ],
 
-      challenges:
-        "Designing an administration interface that organizes platform statistics, financial operations, and promotional management into a clear and maintainable structure while preparing for future backend integration.",
+      challenges: [
+        "Designing an administration interface that organizes platform statistics, financial operations, and promotional management into a clear and maintainable structure while preparing for future backend integration."
+      ],
 
       contributions: [
         "Developed the dashboard frontend using React",
@@ -1347,6 +1387,5 @@ export const newProjects =[
         "Preparing frontend applications for backend integration"
       ]
     }
-  },
-
-]
+  }
+];

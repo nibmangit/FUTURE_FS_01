@@ -1,38 +1,87 @@
-import { ArrowRight } from 'lucide-react'
-import { COLOR } from '../colors/color'
-import Button from '../components/Button'
-import { PROJECTS } from '../data/projects'
-import ProjectCard from '../components/ProjectCard'
-import AnimatedWrapper from '../components/AnimatedWrapper'
 
-function Projects() {
-    return (
-        <div className="max-w-7xl mx-auto space-y-16"> 
-        <AnimatedWrapper animation="fadeIn">
-          <header className="text-center space-y-4">
-            <h2 className="text-4xl font-extrabold text-white">
-              Featured <span className={COLOR.ACCENT_COLOR}>Projects</span>
-            </h2>
-            <p className="text-xl text-gray-400 max-w-2xl mx-auto">
-              Showcasing some of my recent work, highlighting technical complexity and business impact.
-            </p>
-          </header>
-          </AnimatedWrapper>
+import { useNavigate } from "react-router-dom";
+import { ArrowDown } from "lucide-react";
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
-            {PROJECTS.map((project, index) => (
-              <ProjectCard key={index} project={project} index={index} />
-            ))}
-          </div>
+import { newProjects } from "../data/projects";
+import useProjectNavigation from "../hooks/useProjectNavigation";
+import ProjectShowcase from "../components/projects/ProjectShowcase";
+import ProjectControls from "../components/projects/ProjectControls";
 
-         <AnimatedWrapper delay={500} animation="fadeInUp" className="pt-10 text-center">
-            <Button onClick={() => window.open('https://github.com/nibmangit?tab=repositories', '_blank')} variant="secondary" icon={ArrowRight} className='border-blue-500/50'>
-              View All My Works on GitHub
-            </Button>
-          </AnimatedWrapper>
+const Projects = () => {
+  const navigate = useNavigate();
 
+  const {
+    activeIndex,
+    activeProject,
+    direction,
+    totalProjects,
+    next,
+    previous,
+    goTo,
+  } = useProjectNavigation(newProjects);
+
+  const openProject = (project) => {
+    navigate(`/projects/${project.id}`);
+  };
+
+  return (
+    <div className="mx-auto w-full max-w-7xl">
+      {/* Section heading */}
+      <div className="mb-12 text-center">
+        <span className="mb-4 inline-block text-sm font-semibold uppercase tracking-[0.3em] text-amber-400">
+          My Work
+        </span>
+
+        <h2 className="text-3xl font-bold text-white sm:text-4xl lg:text-5xl">
+          Featured <span className="text-amber-400">Projects</span>
+        </h2>
+
+        <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-gray-400 sm:text-base">
+          A collection of projects showcasing my experience in software
+          development, problem-solving, and building practical digital
+          solutions.
+        </p>
+      </div>
+
+      {/* Project showcase */}
+      {activeProject ? (
+        <>
+          <ProjectShowcase
+            project={activeProject}
+            index={activeIndex}
+            direction={direction}
+            onOpen={openProject}
+          />
+
+          <ProjectControls
+            activeIndex={activeIndex}
+            totalProjects={totalProjects}
+            onPrevious={previous}
+            onNext={next}
+            onGoTo={goTo}
+          />
+        </>
+      ) : (
+        <div className="rounded-2xl border border-white/10 bg-gray-900/50 p-12 text-center">
+          <p className="text-gray-400">No projects available yet.</p>
         </div>
-    )
-}
+      )}
 
-export default Projects
+      {/* Scroll hint */}
+      <div className="mt-14 flex justify-center">
+        <a
+          href="#resume"
+          className="group inline-flex items-center gap-2 text-sm text-gray-500 transition-colors hover:text-amber-400"
+        >
+          Continue exploring
+          <ArrowDown
+            size={15}
+            className="transition-transform duration-300 group-hover:translate-y-1"
+          />
+        </a>
+      </div>
+    </div>
+  );
+};
+
+export default Projects;

@@ -22,7 +22,18 @@ function Home() {
             </p>
               
             <div className="flex justify-center md:justify-start space-x-4 pt-6">
-              <Button icon={Code}>
+              <Button 
+              icon={Code}
+              onClick={() => {
+                  const section = document.getElementById("projects");
+                  if (section) {
+                    section.scrollIntoView({ behavior: "smooth" });
+                    window.history.replaceState(null, "", "#projects");
+                  } else {
+                    window.location.assign("/#projects");
+                  }
+                }}
+              >
                 View Projects
               </Button>
               <Button 

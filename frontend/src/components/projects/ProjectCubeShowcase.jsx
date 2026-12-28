@@ -5,6 +5,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import ProjectFaceCard from "./ProjectFaceCard";
 
 const DRAG_THRESHOLD_PX = 6;
+const DEFAULT_AUTO_ROTATE_SPEED = 8; // degrees per second
 
 const ProjectCubeShowcase = ({
   projects = [],
@@ -12,6 +13,8 @@ const ProjectCubeShowcase = ({
   activeProject,
   rotationY = 0,
   cubeFaces = [],
+  autoRotate = true,
+  autoRotateSpeed = DEFAULT_AUTO_ROTATE_SPEED,
   onOpen,
   onGoTo,
   onNext,
@@ -25,7 +28,9 @@ const ProjectCubeShowcase = ({
 
   const [stageWidth, setStageWidth] = useState(1120);
   const [dragAngle, setDragAngle] = useState(0);
+  const [autoAngle, setAutoAngle] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
+  const [isPaused, setIsPaused] = useState(false);
 
   useEffect(() => {
     const element = stageRef.current;
@@ -62,6 +67,42 @@ const ProjectCubeShowcase = ({
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [onNext, onPrev]);
+
+  useEffect(() => {
+    if (
+      !autoRotate ||
+      shouldReduceMotion ||
+      projects.length <= 1 ||
+      isPaused ||
+      isDragging
+    ) {
+      return;
+    }
+
+    let frameId;
+    let lastTime = performance.now();
+
+    const tick = (now) => {
+      const deltaSeconds = Math.min((now - lastTime) / 1000, 0.1);
+      lastTime = now;
+
+      if (document.visibilityState === "visible") {
+        setAutoAngle((prev) => (prev - autoRotateSpeed * deltaSeconds) % 360);
+      }
+
+      frameId = window.requestAnimationFrame(tick);
+    };
+
+    frameId = window.requestAnimationFrame(tick);
+    return () => window.cancelAnimationFrame(frameId);
+  }, [
+    autoRotate,
+    autoRotateSpeed,
+    shouldReduceMotion,
+    projects.length,
+    isPaused,
+    isDragging,
+  ]);
 
   if (!Array.isArray(projects) || projects.length === 0) return null;
 
@@ -178,12 +219,22 @@ const ProjectCubeShowcase = ({
     }
   };
 
-  const targetRotateY = rotationY + restingPeekAngle + dragAngle;
+  const handleBlur = (event) => {
+    if (!event.currentTarget.contains(event.relatedTarget)) {
+      setIsPaused(false);
+    }
+  };
+
+  const targetRotateY = rotationY + restingPeekAngle + autoAngle + dragAngle;
 
   return (
     <div
       ref={stageRef}
       onWheel={handleWheel}
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      onFocus={() => setIsPaused(true)}
+      onBlur={handleBlur}
       className="relative mx-auto w-full max-w-6xl select-none"
     >
       <div
@@ -302,26 +353,6 @@ const ProjectCubeShowcase = ({
               />
             );
           })}
-        </div>
-
-        <div className="order-3 flex items-center gap-2">
-          <button
-            type="button"
-            onClick={onPrev}
-            aria-label="Previous project"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-zinc-900 text-zinc-200 transition-colors hover:border-amber-400/50 hover:text-amber-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 sm:h-10 sm:w-10"
-          >
-            <ChevronLeft size={18} />
-          </button>
-
-          <button
-            type="button"
-            onClick={onNext}
-            aria-label="Next project"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-zinc-900 text-zinc-200 transition-colors hover:border-amber-400/50 hover:text-amber-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 sm:h-10 sm:w-10"
-          >
-            <ChevronRight size={18} />
-          </button>
         </div>
       </div>
     </div>
